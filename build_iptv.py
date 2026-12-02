@@ -151,6 +151,8 @@ EPG_SOURCES = [
     "https://free-epg.de/api/epg/gb.xml.gz",
     "https://free-epg.de/api/epg/ca.xml.gz",
     "https://free-epg.de/api/epg/au.xml.gz",
+    "https://epg.kanya.io/us/guide.xml.gz",
+    "https://broadcastatlas.com/guide.xml.gz",
 ]
 NAME_FREQ = Counter()
 MOJI_SET = set()
@@ -621,6 +623,12 @@ def main():
     with open(os.path.join(WORK, "汇总.json"), "w", encoding="utf-8") as f:
         json.dump(summary, f, ensure_ascii=False, indent=2)
     print(json.dumps(summary, ensure_ascii=False, indent=2), flush=True)
+
+    try:
+        import enhance_media
+        enhance_media.main()
+    except Exception as exc:
+        print("ENHANCE FAILED:", repr(exc), flush=True)
 
 
 if __name__ == "__main__":
