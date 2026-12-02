@@ -127,6 +127,35 @@ ENGLISH_MAP = [(re.compile(p, re.I), t) for p, t in ENGLISH_MAP]
 
 CATEGORY_ORDER = ["央视", "省级卫视", "港澳台", "华语新闻", "华语影视娱乐",
                   "华语地方及其他", "英语新闻", "英语影视娱乐", "英语综合"]
+CATEGORY_ICON = {
+    "央视": "🏮", "省级卫视": "⭐", "港澳台": "🌉", "华语新闻": "📰",
+    "华语影视娱乐": "🎬", "华语地方及其他": "🏙️", "英语新闻": "🌐",
+    "英语影视娱乐": "🎞️", "英语综合": "🌍",
+}
+CATEGORY_LOGO_FILE = {
+    "央视": "cctv.png", "省级卫视": "satellite.png", "港澳台": "greaterchina.png",
+    "华语新闻": "news_zh.png", "华语影视娱乐": "movie_zh.png", "华语地方及其他": "local_zh.png",
+    "英语新闻": "news_en.png", "英语影视娱乐": "movie_en.png", "英语综合": "general_en.png",
+}
+CATEGORY_LOGO_BASE = ("https://raw.githubusercontent.com/wangyue0215-source/"
+                      "iptv-clean-cn-en/main/logos/")
+# 实测可用（2026-12-02），按覆盖优先级排列；失效的 51zmt:1218 / epg.pw 已剔除
+EPG_SOURCES = [
+    "http://epg.51zmt.top:8000/e.xml",
+    "https://epg.112114.xyz/pp.xml",
+    "https://live.fanmingming.com/e.xml",
+    "https://free-epg.de/api/epg/cn.xml.gz",
+    "https://free-epg.de/api/epg/hk.xml.gz",
+    "https://free-epg.de/api/epg/tw.xml.gz",
+    "https://free-epg.de/api/epg/sg.xml.gz",
+    "https://free-epg.de/api/epg/gb.xml.gz",
+    "https://free-epg.de/api/epg/ca.xml.gz",
+    "https://free-epg.de/api/epg/au.xml.gz",
+]
+NAME_FREQ = Counter()
+MOJI_SET = set()
+SCRIPT_RE = re.compile(r"[\uac00-\ud7af\u3040-\u30ff\u0370-\u03ff\u0400-\u04ff\u0e00-\u0e7f\u0600-\u06ff]")
+GARBLE_RE = re.compile(r"(?:CNR|CRI)\s+[\u4e00-\u9fff]{4,}", re.I)
 
 
 def safe_name(name):
@@ -135,6 +164,46 @@ def safe_name(name):
     name = re.sub(r"\[(?:Not\s*24/7|Geo-blocked)\]", "", name, flags=re.I)
     name = re.sub(r"\|\s*Source\s*\d+", "", name, flags=re.I)
     return re.sub(r"\s+", " ", name).strip()
+
+
+def score_cjk(s):
+    chars = [c for c in s if "\u4e00" <= c <= "\u9fff"]
+    if not chars:
+        return 0.0
+    return sum(__import__("math").log(NAME_FREQ.get(c, 0) + 1) for c in chars) / len(chars)
+
+
+def fix_mojibake(s):
+    """UTF-8 被按 GBK/GB18030 解读造成的乱码，按常用字评分择优还原。"""
+    cur = s
+    for _ in range(3):
+        best = cur
+        base = score_cjk(cur)
+        for enc in ("gb18030", "gbk"):
+            try:
+                trial = cur.encode(enc).decode("utf-8")
+            except Exception:
+                continue
+            if trial != cur and score_cjk(trial) > base + 0.25:
+                base = score_cjk(trial)
+                best = trial
+        if best == cur:
+            break
+        cur = best
+    return cur
+
+
+def clean_display(name):
+    """去掉待分类、独立 + 号，统一 CCTV 编号样式。"""
+    name = re.sub(r"^[^\u4e00-\u9fffA-Za-z0-9]*待分类\s*", "", name.strip())
+    name = re.sub(r"(^|\s)\+\s*", " ", name)
+    name = re.sub(r"CCTV\s*-?\s*(\d+)", r"CCTV-\1", name, flags=re.I)
+    name = re.sub(r"\s*-\s*(?=[A-Za-z\u4e00-\u9fff])", "-", name)
+    return re.sub(r"\s+", " ", name).strip()
+
+
+def natural_key(s):
+    return tuple(int(p) if p.isdigit() else p.lower() for p in re.split(r"(\d+)", s))
 
 
 def norm_name(name):
@@ -246,6 +315,23 @@ def filter_reason(entry):
         return "体育频道"
     if LOW_RE.search(blob):
         return "低清晰度"
+    if SCRIPT_RE.search(name) or SCRIPT_RE.search(g):
+        return "非华语/英语"
+    if (re.match(r"^(?:\+\s*)?(?:CNR|CRI)\b", name)
+            and len([c for c in name if "\u4e00" <= c <= "\u9fff"]) >= 4
+            and not any(k in name for k in ("中央", "经济", "音乐", "广播", "之声", "新闻",
+                                          "综合", "交通", "文艺", "都市", "生活", "华夏", "乡村"))):
+        return "乱码频道名"
+    if sum(1 for c in name if c in MOJI_SET) >= 3 and not ZH_OK_RE.search(name):
+        return "乱码频道名"
+    if len([c for c in name if "\u4e00" <= c <= "\u9fff"]) >= 6 and score_cjk(name) < 0.95:
+        return "乱码频道名"
+    try:
+        decoded = name.encode("gb18030").decode("utf-8")
+        if decoded != name and not CJK.search(decoded) and SCRIPT_RE.search(decoded):
+            return "乱码频道名"
+    except Exception:
+        pass
     if FOREIGN_RE.search(name + " " + g):
         return "非华语/英语"
     if not CJK.search(name) and not re.fullmatch(r"[\x20-\x7e]+", name):
@@ -316,6 +402,14 @@ def main():
                 e["source"] = os.path.relpath(p, ROOT)
                 all_entries.append(e)
 
+    global NAME_FREQ, MOJI_SET
+    NAME_FREQ = Counter(ch for e in all_entries for ch in e["name"] if "\u4e00" <= ch <= "\u9fff")
+    garble_counter = Counter(ch for e in all_entries if GARBLE_RE.search(e["name"])
+                             for ch in e["name"] if "\u4e00" <= ch <= "\u9fff")
+    MOJI_SET = {ch for ch, n in garble_counter.items() if n >= 2 and NAME_FREQ[ch] <= 4}
+    for e in all_entries:
+        e["name"] = fix_mojibake(e["name"])
+
     with open(os.path.join(WORK, "源文件盘点.csv"), "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
         w.writerow(["源文件", "频道条目数", "文件字节数"])
@@ -371,13 +465,19 @@ def main():
             used_urls.add(u)
         eff_name, translation, is_en = effective_name(canonical["name"])
         zh = not is_en
-        display = canonical["name"] if zh else "%s-%s" % (eff_name, translation)
+        display = clean_display(canonical["name"] if zh else "%s-%s" % (eff_name, translation))
         category = classify(eff_name, canonical["attrs"].get("group-title", ""),
                             "en" if is_en else "zh")
+        cctv = re.search(r"CCTV-?(\d+)", display, re.I)
+        if cctv:
+            tvg_id = "CCTV" + cctv.group(1)
+        else:
+            tvg_id = re.sub(r"\s+", "_", clean_display(
+                canonical["attrs"].get("tvg-id", canonical["name"])))
         candidates.append({
-            "key": key, "name": canonical["name"], "display": display,
+            "key": key, "name": clean_display(canonical["name"]), "display": display,
             "translation": translation, "lang": "zh" if zh else "en",
-            "category": category, "tvg_id": canonical["attrs"].get("tvg-id", canonical["name"]),
+            "category": category, "tvg_id": tvg_id,
             "logo": canonical["attrs"].get("tvg-logo", ""),
             "group": canonical["attrs"].get("group-title", ""),
             "aliases": aliases[:3], "source": canonical["source"],
@@ -432,6 +532,13 @@ def main():
         c["test_status"] = status
         kept.append(c)
 
+    # 最终安全网：再清一次残留乱码，避免别名合并绕过过滤
+    kept = [c for c in kept if not (
+        re.match(r"^(?:\+\s*)?(?:CNR|CRI)\b", c["display"])
+        and len([ch for ch in c["display"] if "\u4e00" <= ch <= "\u9fff"]) >= 4
+        and not any(k in c["display"] for k in ("中央", "经济", "音乐", "广播", "之声", "新闻",
+                                               "综合", "交通", "文艺", "都市", "生活", "华夏", "乡村")))]
+
     # 最终重名加数字后缀；英文频道统一“原名-中文译名”
     used_display = Counter()
     renames = []
@@ -445,18 +552,17 @@ def main():
             c["display"] = "%s %d" % (base, n)
             renames.append([c["name"], base, c["display"], c["url"]])
 
-    kept.sort(key=lambda c: (CATEGORY_ORDER.index(c["category"]), c["display"]))
+    kept.sort(key=lambda c: (CATEGORY_ORDER.index(c["category"]), natural_key(c["display"])))
 
-    epg = []
-    for u in tvg_urls:
-        if u not in epg:
-            epg.append(u)
+    epg = list(EPG_SOURCES)
     lines = ["#EXTM3U x-tvg-url=\"%s\"" % ",".join(epg)]
     for c in kept:
+        group_label = CATEGORY_ICON[c["category"]] + " " + c["category"]
+        logo = c["logo"] or (CATEGORY_LOGO_BASE + CATEGORY_LOGO_FILE[c["category"]])
         attrs = 'tvg-id="%s" tvg-logo="%s" group-title="%s"' % (
-            c["tvg_id"].replace('"', ""), c["logo"].replace('"', ""), c["category"])
+            c["tvg_id"].replace('"', ""), logo.replace('"', ""), group_label)
         lines.append("#EXTINF:-1 %s,%s" % (attrs, c["display"]))
-        lines.append("#EXTGRP:%s" % c["category"])
+        lines.append("#EXTGRP:%s" % group_label)
         lines.append(c["url"])
     with open(FINAL, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines) + "\n")
@@ -494,9 +600,11 @@ def main():
     write_csv("删除清单.csv", ["频道名", "播放地址", "删除原因", "来源文件"], deleted_all)
     write_csv("重命名清单.csv", ["原频道名", "原显示名", "最终显示名", "播放地址"], renames)
     write_csv("测试明细.csv", ["频道名", "播放地址", "结果", "详情"], test_rows)
-    write_csv("保留清单.csv", ["分类", "频道名", "最终显示名", "语言", "播放地址", "Logo", "测试结果"],
-              [[c["category"], c["name"], c["display"], c["lang"], c["url"], c["logo"], c["test_status"]]
-               for c in kept])
+    write_csv("保留清单.csv", ["分类", "分组标题", "频道名", "最终显示名", "语言", "播放地址", "Logo", "测试结果"],
+              [[c["category"], CATEGORY_ICON[c["category"]] + " " + c["category"],
+                c["name"], c["display"], c["lang"], c["url"],
+                c["logo"] or (CATEGORY_LOGO_BASE + CATEGORY_LOGO_FILE[c["category"]]),
+                c["test_status"]] for c in kept])
 
     reason_counts = Counter(r[2] for r in deleted_all)
     summary = {
