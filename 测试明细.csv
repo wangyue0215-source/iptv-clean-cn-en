@@ -126,7 +126,6 @@ VOA美国之音,https://voa-ingest.akamaized.net/hls/live/2033878/tvmc08/playlis
 厦门鼓浪屿,https://gcalic.v.myalicdn.com/gc/gly01_1/index.m3u8,不可用,HTTPError: HTTP Error 403: Forbidden
 陕西洋县国宝朱鹮02,https://gcalic.v.myalicdn.com/gc/zh02_1/index.m3u8,不可用,HTTPError: HTTP Error 403: Forbidden
 狮子山鸟瞰丽江古城,https://gcalic.v.myalicdn.com/gc/ljgcszsnkgc_1/index.m3u8,不可用,HTTPError: HTTP Error 403: Forbidden
-四川峨眉山普贤菩萨铜像,https://gcalic.v.myalicdn.com/gc/emspxps_1/index.m3u8,不可用,HTTPError: HTTP Error 403: Forbidden
 四川峨眉山远眺贡嘎雪山,https://gcalic.v.myalicdn.com/gc/emsyh_1/index.m3u8,不可用,HTTPError: HTTP Error 403: Forbidden
 四川峨眉山远眺万佛顶,https://gcalic.v.myalicdn.com/gc/emswfs_1/index.m3u8,不可用,HTTPError: HTTP Error 403: Forbidden
 四川峨眉山云海日出,https://gcalic.v.myalicdn.com/gc/emsarm_1/index.m3u8,不可用,HTTPError: HTTP Error 403: Forbidden
@@ -625,7 +624,6 @@ ABP Asmita,https://d2l4ar6y3mrs4k.cloudfront.net/live-streaming/asmita-livetv/ma
 ABP Ganga,https://d2l4ar6y3mrs4k.cloudfront.net/live-streaming/ganga-livetv/master.m3u8,可用,HTTP 200
 Fireplace Vibes,https://d21izs34d0y5tl.cloudfront.net/fireplace_4k_sono20.m3u8,不可用,HTTPError: HTTP Error 403: Forbidden
 Zee 24 Kalak,https://vg-zeefta.akamaized.net/ptnr-yupptv/title-zee24kalak/v1/manifest/611d79b11b77e2f571934fd80ca1413453772ac7/497f7199-758d-495d-9d2f-a5489231c428/14b7c8ec-16da-47f2-8d7e-5bbaec67b3e2/3.m3u8,可用,HTTP 200
-Caribbean Gospel TV,https://25466019af9b7aed.servers.dvcloud.tv/hls/iptv_providers/fhvtgifbqbcjp0g19mdd76t18tpalu4k.m3u8,可用,HTTP 200
 Langstraat TV,https://d1qpgfi3ivud4k.cloudfront.net/nlpo/clr-nlpo/langstraat/index.m3u8,可用,HTTP 200
 Love Nature 4K,https://pb-ehs1glsha1juy.akamaized.net/love_nature_4k.m3u8,不可用,HTTPError: HTTP Error 403: Forbidden
 Operation Repo,https://d14kyo3ex6k293.cloudfront.net/playlist.m3u8,可用,HTTP 200
@@ -701,7 +699,6 @@ J2台,https://p2.weizan.cn/1646497941/269664979080385265/live.m3u8,不可用,HTT
 大爱二台,https://pulltv1.wanfudaluye.com/live/tv2.m3u8,不可用,HTTPError: HTTP Error 403: Forbidden
 新加坡国际,https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_4.m3u8,可用,HTTP 200
 耀才财经 2,https://v3.mediacast.hk/webcast/bshdlive-pc/playlist.m3u8,可用,HTTP 200
-香港佛陀 2,https://js1.amtb.cn/liveedge/_definst_/livetv/playlist.m3u8,可用,HTTP 200
 儒释道经,https://live.ciguang.tv/live/hdtv.m3u8?auth_key=5216465889-0-0-701a98b03302233fc07fa2ee9e85d39b,不可用,URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
 [加拿大]CPAC(EN),https://bcsecurelivehls-i.akamaihd.net/hls/live/680602/1242843915001_1/master.m3u8,不可用,HTTPError: HTTP Error 404: Not Found
 [加拿大]CPAC(EN),https://bcsecurelivehls-i.akamaihd.net/hls/live/680604/1242843915001_3/master.m3u8,不可用,HTTPError: HTTP Error 404: Not Found
@@ -933,6 +930,7 @@ PP 频道,https://epg.112114.xyz/pp.xml,可用,HTTP 200
 🇨🇳 中国其他台 dž,https://gcalic.v.myalicdn.com/gc/hspyt_1/index.m3u8?contentid=2820180516001,不可用,HTTPError: HTTP Error 403: Forbidden
 🇨🇳 中国其他台 dž,https://gcalic.v.myalicdn.com/gc/hsxhdxg_1/index.m3u8?contentid=2820180516001,不可用,HTTPError: HTTP Error 403: Forbidden
 🇨🇳 中国其他台 Ɖ,https://gcalic.v.myalicdn.com/gc/zjwzbblh_1/index.m3u8?contentid=2820180516001,不可用,HTTPError: HTTP Error 403: Forbidden
+🇨🇳 中国其他台 ē,https://gcalic.v.myalicdn.com/gc/emspxps_1/index.m3u8,不可用,HTTPError: HTTP Error 403: Forbidden
 🇨🇳 中国其他台 Ę,http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/1425e1d505654cb48ba82b807b221193/1200.m3u8,可用,HTTP 200
 🇨🇳 中国其他台 Ǝ,https://gcalic.v.myalicdn.com/gc/pshdxg01_1/index.m3u8?contentid=2820180516001,不可用,HTTPError: HTTP Error 403: Forbidden
 🇨🇳 中国其他台 Ə,https://gcalic.v.myalicdn.com/gc/ylh04_1/index.m3u8?contentid=2820180516001,不可用,HTTPError: HTTP Error 403: Forbidden
@@ -1095,7 +1093,6 @@ GOOD TV CH24 劉三講古,https://live.streamingfast.net/osmflivech24.m3u8,可�
 GOOD TV CH27 空中聖經學院,https://live.streamingfast.net/osmflivech27.m3u8,可用,HTTP 200
 GOOD TV CH28 現代詩歌,https://live.streamingfast.net/osmflivech28.m3u8,可用,HTTP 200
 GOOD TV CH29 經典音樂河,https://live.streamingfast.net/osmflivech29.m3u8,可用,HTTP 200
-GOOD TV CH30 天堂敬拜,https://live.streamingfast.net/osmflivech30.m3u8,可用,HTTP 200
 GOOD TV CH32 特會系列:禱告與轉化,https://live.streamingfast.net/osmflivech32.m3u8,可用,HTTP 200
 GOOD TV CH33 特會系列:研經培靈,https://live.streamingfast.net/osmflivech33.m3u8,可用,HTTP 200
 GOOD TV CH38 特會系列:青年特會,https://live.streamingfast.net/osmflivech38.m3u8,可用,HTTP 200
@@ -2173,7 +2170,6 @@ Fuego TV,https://streamunoapp.com:3553/live/cromtvlive.m3u8,可用,HTTP 200
 GikTVMX,https://pistream.ddns.net/hls/stream.m3u8,可用,HTTP 200
 GMS TV,https://acasmedia6.acangroup.org/gmstv/gmstv_output/playlist.m3u8,可用,HTTP 200
 "like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0"" group-title=""Undefined"" k",https://d35j504z0x2vu2.cloudfront.net/v1/master/0bc8e8376bd8417a1b6761138aa41c26c7309312/golf-network/manifest.m3u8?ads.vf=jfebvnzdk_w,不可用,URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
-Gospel Truth TV,https://na.linear.zype.com/bf94f9f4-383c-40e0-9d49-279a4f33ab8d/f29b8836-d990-4c8d-b421-192a8f43edc4-zype/manifest.m3u8,可用,HTTP 200
 "like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0"" group-title=""Undefined"" p",https://d35j504z0x2vu2.cloudfront.net/v1/master/0bc8e8376bd8417a1b6761138aa41c26c7309312/hi-life/distro-cgtn-hilife.m3u8?ads.vf=ayrb1m_ot7a,不可用,URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
 "like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0"" group-title=""Undefined"" q",https://d35j504z0x2vu2.cloudfront.net/v1/master/0bc8e8376bd8417a1b6761138aa41c26c7309312/hi-vida/distro-cgtn-hivida.m3u8?ads.vf=pe0z6yyayya,不可用,URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
 Highway Thru Hell D,https://duplpbng64yvf.cloudfront.net/highwaythruhell.m3u8,不可用,HTTPError: HTTP Error 403: Forbidden
@@ -2207,7 +2203,6 @@ Ice Road Truckers E,https://d27c7ivrw07fxl.cloudfront.net/v1/aenetworks_iceroadt
 ICI Montreal,https://amdici.akamaized.net/hls/live/873426/ici-live-stream/master.m3u8,不可用,HTTPError: HTTP Error 404: Not Found
 Ideas en 5 minutos,https://soul-5mincraftspa-rakuten.amagi.tv/playlist.m3u8,可用,HTTP 200
 Identité Télé Caraïbes,https://vdo2.pro-fhi.net:3769/stream/play.m3u8,可用,HTTP 200
-IeanJesus Ecuador,https://cloud37.ecuatel.com/iglesia2020/stream1/playlist.m3u8,不可用,HTTPError: HTTP Error 404: Not Found
 In Depth with Graham Bensinger,https://d3l6x4fdwxv0np.cloudfront.net/in_depth_with_graham_bensinger.m3u8,不可用,HTTPError: HTTP Error 403: Forbidden
 In the kitchen,https://qvc-amd-live.akamaized.net/hls/live/2034113/lsqvc4us/master.m3u8,可用,HTTP 200
 Ind 24,https://mumt02.tangotv.in/ind24/index.m3u8,不可用,URLError: <urlopen error timed out>
@@ -2512,7 +2507,6 @@ TV Latina,https://castv10.plugstreaming.com:19360/redtv/redtv.m3u8,可用,HTTP 2
 TV Modum,https://cdn010.panaccess.com/5677_streams/tvmodum/index.m3u8,不可用,URLError: <urlopen error timed out>
 "like Gecko) Chrome/83.0.4103.97 Safari/537.36 CrKey/1.44.191160"" group-title=""General"" W",https://ingest1-video.streaming-pro.com/canaltaronja/sabadell/playlist.m3u8,可用,HTTP 200
 TVM para ti,https://streamtv.intervenhosting.net:3529/live/tvmparatilive.m3u8,可用,HTTP 200
-TVO Jesus,https://cloud.tvomix.com/tvojesus/index.m3u8,不可用,HTTPError: HTTP Error 404: Not Found
 TVO San Vicente,https://5ff3d9babae13.streamlock.net/8014/8014/playlist.m3u8,不可用,URLError: <urlopen error timed out>
 USMPTV,https://streamusmptv.ddns.net/live/stream.m3u8,不可用,URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
 Vevo Country,https://amg00056-vevotv-vevocountryau-samsungau-ktmqm.amagi.tv/playlist/amg00056-vevotv-vevocountryau-samsungau/playlist.m3u8,不可用,URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>
@@ -2541,7 +2535,6 @@ WTV Canal 20,https://cootv.cootel.com.ni:8095/canal40_wtv/playlist.m3u8,不可�
 WWE Superstar Central,https://dpv6ceilvhyrw.cloudfront.net/playlist.m3u8,可用,HTTP 200
 WWON TV CH,https://tv2.fastcast4u.com:3943/stream/play.m3u8,可用,HTTP 200
 X Level Media,https://tuvideoonline.com.ar:3332/live/xlevelmedialive.m3u8,不可用,HTTPError: HTTP Error 404: Not Found
-XITE Christian Hits,https://d2tuyivcrvbj81.cloudfront.net/xite_christian_hits.m3u8,不可用,HTTPError: HTTP Error 403: Forbidden
 XITE Hits UK,https://amg01243-xitenetworksint-hitsuk-samsunguk-mvovq.amagi.tv/playlist/amg01243-xitenetworksint-hitsuk-samsunguk/playlist.m3u8,可用,HTTP 200
 Xplore,https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00111-hearstmediaprod-xploreintlnl-samsungnl/playlist.m3u8,可用,HTTP 200
 Zarin TV,https://fl1002.bozztv.com/gf-zarintv/index.m3u8,不可用,URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostn
@@ -2719,7 +2712,6 @@ TVBS亚洲,http://38.64.72.148/hls/modn/list/4005/chunklist1.m3u8,可用,HTTP 20
 [美国]ATD TV (American TV of Dardania),http://46.99.146.236/0.m3u8,不可用,HTTPError: HTTP Error 401: Unauthorized
 [美国]BetterHealthTV[853*480][853*480],http://uni5rtmp.tulix.tv/betterhealth/betterhealth/chunklist_w848830638.m3u8,不可用,TimeoutError: timed out
 [美国]BetterHealthTV[853*480][853*480],http://uni5rtmp.tulix.tv:1935/betterhealth/betterhealth/playlist.m3u8,不可用,TimeoutError: timed out
-[美国]Christian Youth Channel (CYC),http://media.smc-host.com:1935/cycnow.com/cyc2/playlist.m3u8,可用,HTTP 200
 [美国]JBS[360*202][360*202],http://uni8rtmp.tulix.tv:1935/shalomtv-pc/smil:shalomtv.smil/master.m3u8,不可用,HTTPError: HTTP Error 403: Forbidden
 [美国]JBS[360*202][360*202],https://uni8rtmp.tulix.tv/shalomtv-pc/smil:shalomtv.smil/master.m3u8,不可用,HTTPError: HTTP Error 403: Forbidden
 [美国]Law &amp; Crime,http://lawandcrime.samsung.wurl.com/manifest/playlist.m3u8,不可用,HTTPError: HTTP Error 502: Bad Gateway
@@ -2786,7 +2778,6 @@ Newmax(美国),http://nmxlive.akamaized.net/hls/live/529965/live_1/master.m3u8,�
 拉脱维亚TV Net,http://player.tvnet.lv/stream/amlst:61659/chunklist_w1822312625_b528000_pd892000.m3u8,不可用,HTTPError: HTTP Error 403: Forbidden
 卢旺达 RTV Rwanda,http://197.243.19.131:1935/rtv/rtv/chunklist_w2093872577.m3u8,不可用,HTTPError: HTTP Error 404: Not Found
 美国 Comet,http://content.uplynk.com/channel/3e45c6b5354a40f787e0b2aadb0f5d6a.m3u8,不可用,HTTPError: HTTP Error 404: Not Found
-美国 Trinity Channel,http://rtmp1.abnsat.com/hls/trinity.m3u8,不可用,HTTPError: HTTP Error 502: Bad Gateway
 美国 红牛运动,http://rbmn-live.akamaized.net/hls/live/590964/borb-at/master_1660.m3u8,不可用,HTTPError: HTTP Error 404: Not Found
 美国CGTN (Opt-1),http://live.cgtn.com/1000/prog_index.m3u8,不可用,HTTPError: HTTP Error 502: Bad Gateway
 美国 Free IPTV,http://stream.srg-ssr.ch/m/rsj/mp3_128,可用,HTTP 200
@@ -3221,7 +3212,6 @@ Re:TV C,http://edge-telia2.tiesraides.lv/live/retv.lv.1_1/playlist.m3u8,不可�
 Red ADVenir,http://streamer1.streamhost.org:1935/salive/gmiredadvenirm/chunklist.m3u8,不可用,HTTPError: HTTP Error 404: Not Found
 Red Bull TV C,http://rbmn-live.akamaized.net/hls/live/590964/borb-at/master.m3u8,不可用,HTTPError: HTTP Error 404: Not Found
 Red Bull TV E,http://rbmn-live.akamaized.net/hls/live/590964/borb-at/master_6660.m3u8,不可用,HTTPError: HTTP Error 404: Not Found
-Rede Gospel B,http://media01.s12.com.br:1935/live/redegospel/rede_gospel.m3u8,可用,HTTP 200
 RedTraffic Big Ass,http://live.redtraffic.xyz/bigass.m3u8,不可用,TimeoutError: timed out
 RedTraffic Big Dick,http://live.redtraffic.xyz/bigdick.m3u8,不可用,TimeoutError: timed out
 RedTraffic Big Tits,http://live.redtraffic.xyz/bigtits.m3u8,不可用,TimeoutError: timed out
@@ -3609,7 +3599,6 @@ Dopa Channel,http://dopachannel.truegse.com/live/dopatv03.m3u8,不可用,Timeout
 Dubai TV International,http://185.9.2.18/chid_139/index.m3u8,不可用,HTTPError: HTTP Error 404: Not Found
 "like Gecko) Chrome/124.0.0.0 Safari/537.36"" group-title=""Series""",http://82.78.243.219:45739/play/a01p/index.m3u8,不可用,TimeoutError: timed out
 "like Gecko) Chrome/149.0.0.0 Safari/537.3"" group-title=""General"" F",http://85.14.32.26:8800/udp/239.100.10.144:5000,可用,HTTP 200
-🇯🇵 日韩潮流 Global Christian Network America (GCN),http://liveen24-manminglobal3.ktcdn.co.kr/liveen24/gcnus_1300k.stream/playlist.m3u8,可用,HTTP 200
 "like Gecko) Chrome/124.0.0.0 Safari/537.36"" group-title=""General"" C",http://bantel-cdn1.iptvperu.tv:1935/btnscrtn/global.stream/playlist.m3u8,不可用,HTTPError: HTTP Error 403: Forbidden
 Hola! TV Latin America,http://8.243.126.131:8000/play/a0fg/index.m3u8,不可用,TimeoutError: timed out
 Hollywood HD,http://31.148.48.15/mgm_hd/index.m3u8,不可用,TimeoutError: timed out

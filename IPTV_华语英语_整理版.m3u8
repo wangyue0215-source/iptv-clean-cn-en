@@ -1010,9 +1010,6 @@ http://89.28.25.122/hls/tnt_md.m3u8
 #EXTINF:-1 tvg-id="瀹哥銈縘TVCATVE" tvg-name="[瀹哥銈縘TVCATVE" tvg-logo="https://raw.githubusercontent.com/wangyue0215-source/iptv-clean-cn-en/main/logos/local_zh.png" group-title="🏙️ 华语地方频道",[瀹哥銈縘TVCATVE
 #EXTGRP:🏙️ 华语地方频道
 http://wowza4.catve.com.br:1935/live/livestream/media.m3u8
-#EXTINF:-1 tvg-id="美国ChristianYouthChannelCYC" tvg-name="[美国]Christian Youth Channel (CYC)" tvg-logo="https://raw.githubusercontent.com/wangyue0215-source/iptv-clean-cn-en/main/logos/local_zh.png" group-title="🏙️ 华语地方频道",[美国]Christian Youth Channel (CYC)
-#EXTGRP:🏙️ 华语地方频道
-http://media.smc-host.com:1935/cycnow.com/cyc2/playlist.m3u8
 #EXTINF:-1 tvg-id="美国OANPlus" tvg-name="[美国]OAN Plus" tvg-logo="https://raw.githubusercontent.com/wangyue0215-source/iptv-clean-cn-en/main/logos/local_zh.png" group-title="🏙️ 华语地方频道",[美国]OAN Plus
 #EXTGRP:🏙️ 华语地方频道
 http://oneamericanews-roku-us.amagi.tv/playlist.m3u8
@@ -1622,9 +1619,6 @@ https://cdn.streamingcpanel.com:3545/live/canangatlive.m3u8
 #EXTINF:-1 tvg-id="CanelaTV.us" tvg-name="Canela TV" tvg-logo="https://i.imgur.com/8Hllkpk.png" group-title="🎞️ 英语影视娱乐",Canela.TV
 #EXTGRP:🎞️ 英语影视娱乐
 https://d3cx6yargdnl7q.cloudfront.net/canelatv.m3u8
-#EXTINF:-1 tvg-id="CaribbeanGospelTV.jm" tvg-name="Caribbean Gospel TV" tvg-logo="https://i.imgur.com/lhgrqmA.png" group-title="🎞️ 英语影视娱乐",Caribbean Gospel TV
-#EXTGRP:🎞️ 英语影视娱乐
-https://25466019af9b7aed.servers.dvcloud.tv/hls/iptv_providers/fhvtgifbqbcjp0g19mdd76t18tpalu4k.m3u8
 #EXTINF:-1 tvg-id="CasaItalia53.it" tvg-name="Casa Italia 53" tvg-logo="https://i.imgur.com/X8BI1Md.png" group-title="🌍 英语综合",Casa Italia 53
 #EXTGRP:🌍 英语综合
 https://ovp-live.akamaized.net/ac115_live/canale3.smil/playlist.m3u8
@@ -2132,9 +2126,6 @@ https://live.streamingfast.net/osmflivech28.m3u8
 #EXTINF:-1 tvg-id="GOODTVCH29經典音樂河" tvg-name="GOOD TV CH29 經典音樂河" tvg-logo="https://raw.githubusercontent.com/wangyue0215-source/iptv-clean-cn-en/main/logos/local_zh.png" group-title="🏙️ 华语地方频道",GOOD TV CH29 經典音樂河
 #EXTGRP:🏙️ 华语地方频道
 https://live.streamingfast.net/osmflivech29.m3u8
-#EXTINF:-1 tvg-id="GOODTVCH30天堂敬拜" tvg-name="GOOD TV CH30 天堂敬拜" tvg-logo="https://raw.githubusercontent.com/wangyue0215-source/iptv-clean-cn-en/main/logos/local_zh.png" group-title="🏙️ 华语地方频道",GOOD TV CH30 天堂敬拜
-#EXTGRP:🏙️ 华语地方频道
-https://live.streamingfast.net/osmflivech30.m3u8
 #EXTINF:-1 tvg-id="GOODTVCH32特會系列禱告與轉化" tvg-name="GOOD TV CH32 特會系列:禱告與轉化" tvg-logo="https://raw.githubusercontent.com/wangyue0215-source/iptv-clean-cn-en/main/logos/local_zh.png" group-title="🏙️ 华语地方频道",GOOD TV CH32 特會系列:禱告與轉化
 #EXTGRP:🏙️ 华语地方频道
 https://live.streamingfast.net/osmflivech32.m3u8
@@ -2189,9 +2180,6 @@ http://live.streamingfast.net/osmflivech12.m3u8
 #EXTINF:-1 tvg-id="GOOD真情部落格" tvg-name="GOOD真情部落格" tvg-logo="https://i.imgur.com/bOuErKv.jpg" group-title="🏙️ 华语地方频道",GOOD真情部落格
 #EXTGRP:🏙️ 华语地方频道
 http://live.streamingfast.net/osmflivech3.m3u8
-#EXTINF:-1 tvg-id="GospelTruthTV.us" tvg-name="Gospel Truth TV" tvg-logo="https://i.imgur.com/LI52X2q.png" group-title="🎞️ 英语影视娱乐",Gospel Truth TV
-#EXTGRP:🎞️ 英语影视娱乐
-https://na.linear.zype.com/bf94f9f4-383c-40e0-9d49-279a4f33ab8d/f29b8836-d990-4c8d-b421-192a8f43edc4-zype/manifest.m3u8
 #EXTINF:-1 tvg-id="GritXtra.us" tvg-name="Grit Xtra" tvg-logo="https://provider-static.plex.tv/epg/cms/production/dbbb9bca-0b08-43b5-a0e7-715df9a6dbfd/_ChannelLogo_1500x1000.png" group-title="🌍 英语综合",Grit Xtra
 #EXTGRP:🌍 英语综合
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-gritxtra-tablo/playlist.m3u8
@@ -3119,9 +3107,6 @@ http://200.77.176.130:8000/udp/224.0.0.4:49152
 #EXTINF:-1 tvg-id="RedTVEVentanas.ec" tvg-name="Red TVE Ventanas" tvg-logo="https://i.imgur.com/Pzf2ZAW.png" group-title="🎞️ 英语影视娱乐",Red TVE Ventanas
 #EXTGRP:🎞️ 英语影视娱乐
 https://s2.tvdatta.com:3825/live/redtvelive.m3u8
-#EXTINF:-1 tvg-id="RedeGospelB" tvg-name="Rede Gospel B" tvg-logo="https://raw.githubusercontent.com/wangyue0215-source/iptv-clean-cn-en/main/logos/general_en.png" group-title="🌍 英语综合",Rede Gospel B
-#EXTGRP:🌍 英语综合
-http://media01.s12.com.br:1935/live/redegospel/rede_gospel.m3u8
 #EXTINF:-1 tvg-id="RedeNGT.br" tvg-name="Rede NGT" tvg-logo="https://i.imgur.com/ZFN1R4B.png" group-title="🌍 英语综合",Rede NGT
 #EXTGRP:🌍 英语综合
 https://isaocorp.cloudecast.com/ngt/index.m3u8
@@ -4976,9 +4961,6 @@ http://ebsonairios.ebs.co.kr/ebs2tablet500k/tablet500k/ebs2tablet500k.index.m3u8
 #EXTINF:-1 tvg-id="飞碟之谜02" tvg-name="飞碟之谜02" tvg-logo="https://tb.zbds.top/logo/飞碟之谜02.png" group-title="🏙️ 华语地方频道",飞碟之谜02
 #EXTGRP:🏙️ 华语地方频道
 https://newcntv.qcloudcdn.com/asp/hls/2000/0303000a/3/default/d2454bbb542d4613a9db478dab2addfd/2000.m3u8
-#EXTINF:-1 tvg-id="香港佛陀2" tvg-name="香港佛陀 2" tvg-logo="https://raw.githubusercontent.com/wangyue0215-source/iptv-clean-cn-en/main/logos/local_zh.png" group-title="🏙️ 华语地方频道",香港佛陀 2
-#EXTGRP:🏙️ 华语地方频道
-https://js1.amtb.cn/liveedge/_definst_/livetv/playlist.m3u8
 #EXTINF:-1 tvg-id="香港電台普通話台" tvg-name="香港電台普通話台" tvg-logo="https://raw.githubusercontent.com/wangyue0215-source/iptv-clean-cn-en/main/logos/local_zh.png" group-title="🏙️ 华语地方频道",香港電台普通話台
 #EXTGRP:🏙️ 华语地方频道
 https://rthkaudio6-lh.akamaihd.net/i/radiopth_1@355869/index_56_a-p.m3u8
@@ -5219,9 +5201,6 @@ https://epg.pw/stream/8770e89223a086eb1b8a0c931e42296d772a8069ad3eb72540e0c434e7
 #EXTINF:-1 tvg-id="日韩潮流BTNTV" tvg-name="🇯🇵 日韩潮流 BTN TV" tvg-logo="https://raw.githubusercontent.com/wangyue0215-source/iptv-clean-cn-en/main/logos/local_zh.png" group-title="🏙️ 华语地方频道",🇯🇵 日韩潮流 BTN TV
 #EXTGRP:🏙️ 华语地方频道
 https://btn.nowcdn.co.kr/btn/btnlive2m/playlist.m3u8
-#EXTINF:-1 tvg-id="日韩潮流GlobalChristianNetworkAmericaGCN" tvg-name="🇯🇵 日韩潮流 Global Christian Network America (GCN)" tvg-logo="https://raw.githubusercontent.com/wangyue0215-source/iptv-clean-cn-en/main/logos/local_zh.png" group-title="🏙️ 华语地方频道",🇯🇵 日韩潮流 Global Christian Network America (GCN)
-#EXTGRP:🏙️ 华语地方频道
-http://liveen24-manminglobal3.ktcdn.co.kr/liveen24/gcnus_1300k.stream/playlist.m3u8
 #EXTINF:-1 tvg-id="日韩潮流TBSSeoul" tvg-name="🇯🇵 日韩潮流 TBS Seoul" tvg-logo="https://raw.githubusercontent.com/wangyue0215-source/iptv-clean-cn-en/main/logos/local_zh.png" group-title="🏙️ 华语地方频道",🇯🇵 日韩潮流 TBS Seoul
 #EXTGRP:🏙️ 华语地方频道
 https://cdntv.tbs.seoul.kr/tbs/tbs_tv_web.smil/playlist.m3u8

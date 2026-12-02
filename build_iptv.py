@@ -30,6 +30,21 @@ SPORT_RE = re.compile(
     r"中超|英超|西甲|意甲|德甲|欧冠|世界杯|\bSports?\b|"
     r"NBA|NFL|MLB|F1|ESPN|Eurosport|beIN\s*Sports|Fox\s*Sports|Sky\s*Sports|Star\s*Sports|"
     r"Gol\s*TV|CCTV-?5|体育竞技|体育直播", re.I)
+RELIGION_RE = re.compile(
+    r"宗教|佛教|佛学|佛陀|佛法|佛经|佛寺|佛堂|佛光|念佛|拜佛|佛像|禅宗|禅修|坐禅|禅寺|"
+    r"菩萨|罗汉|僧伽|尼姑|慈济|证严|法鼓|寺院|寺庙|"
+    r"道教|道家|道观|道士|"
+    r"基督|天主|福音|圣经|耶稣|耶和华|教会|教堂|牧师|神父|修女|布道|讲道|讲经|诵经|"
+    r"祷告|祈祷|弥撒|礼拜|敬拜|灵修|宣教|传道|圣母|圣灵|圣餐|圣诗|圣歌|圣殿|"
+    r"清真|伊斯兰|穆斯林|回教|古兰经|真主|穆罕默德|锡安|"
+    r"\bChristian\w*\b|\bGospel\w*\b|\bCatholic\b|\bChurch(?:es)?\b|\bBible\b|"
+    r"Jesus|\bChrist\b|\bBuddh\w*\b|\bIslam\w*\b|\bMuslim\w*\b|"
+    r"\bQuran\b|\bKoran\b|\bFaith\b|\bGod\b|\bLord\b|\bHoly\b|"
+    r"\bBaptist\w*\b|\bMethodist\w*\b|\bPresbyterian\w*\b|\bAdventist\w*\b|"
+    r"\bJehovah\b|\bOrthodox\w*\b|\bHindu\w*\b|\bKrishna\b|\bJewish\b|\bJudaism\b|"
+    r"\bRabbi\b|\bTemple\b|\bMosque\b|\bHalal\b|\bSharia\b|\bSermon\b|"
+    r"\bWorship\b|\bEvangelical\b|\bVatican\b|\bPope\b|\bParish\b|"
+    r"\bMissionary\b|\bSalvation\b|\bMessiah\b|\bTrinity\b", re.I)
 LOW_RE = re.compile(
     r"480p|576p|360p|240p|144p|标清|流畅|普清|低清|\bSD\b|\blow\b|lowlow|"
     r"/400/|/800/|/1200/|400\.m3u8|800\.m3u8|1200\.m3u8|576\.m3u8", re.I)
@@ -315,6 +330,9 @@ def filter_reason(entry):
         return "成人内容"
     if SPORT_RE.search(blob):
         return "体育频道"
+    religion_blob = re.sub(r"Corpus\s+Christi", " ", name + " " + g, flags=re.I)
+    if RELIGION_RE.search(religion_blob):
+        return "宗教频道"
     if LOW_RE.search(blob):
         return "低清晰度"
     if SCRIPT_RE.search(name) or SCRIPT_RE.search(g):
