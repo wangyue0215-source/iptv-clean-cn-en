@@ -45,6 +45,12 @@ RELIGION_RE = re.compile(
     r"\bRabbi\b|\bTemple\b|\bMosque\b|\bHalal\b|\bSharia\b|\bSermon\b|"
     r"\bWorship\b|\bEvangelical\b|\bVatican\b|\bPope\b|\bParish\b|"
     r"\bMissionary\b|\bSalvation\b|\bMessiah\b|\bTrinity\b", re.I)
+TARGET_RE = re.compile(r"CCTV\s*第一剧场", re.I)
+RADIO_RE = re.compile(
+    r"FM\b|\bAM\b|收音机|收音|电台|网络广播|广播频率|"
+    r"Radio(?!\s*(?:Television|TV|Broadcast))", re.I)
+UA_JUNK_RE = re.compile(
+    r"like\s+Gecko|Chrome/\d|Safari/\d|Mozilla/\d|CrKey/|User-Agent", re.I)
 LOW_RE = re.compile(
     r"480p|576p|360p|240p|144p|标清|流畅|普清|低清|\bSD\b|\blow\b|lowlow|"
     r"/400/|/800/|/1200/|400\.m3u8|800\.m3u8|1200\.m3u8|576\.m3u8", re.I)
@@ -326,6 +332,12 @@ def filter_reason(entry):
     g = entry["attrs"].get("group-title", "")
     u = entry.get("url", "")
     blob = name + " " + g + " " + u
+    if TARGET_RE.search(name):
+        return "指定删除频道"
+    if RADIO_RE.search(name):
+        return "电台/收音机频道"
+    if UA_JUNK_RE.search(name):
+        return "无效频道名"
     if ADULT_RE.search(blob):
         return "成人内容"
     if SPORT_RE.search(blob):

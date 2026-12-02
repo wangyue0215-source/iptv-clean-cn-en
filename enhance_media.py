@@ -26,7 +26,7 @@ ICON = {
     "央视": "🏮", "省级卫视": "⭐", "港澳台": "🌉", "华语新闻": "📰",
     "华语影视娱乐": "🎬", "华语地方频道": "🏙️", "英语新闻": "🌐",
     "英语影视娱乐": "🎞️", "英语生活纪实": "🧭", "英语音乐儿童": "🎵",
-    "英语综合": "🌍",
+    "英语综合": "🌍", "国际频道": "🛰️",
 }
 LOGO_FILE = {
     "央视": "cctv.png", "省级卫视": "satellite.png", "港澳台": "greaterchina.png",
@@ -34,6 +34,7 @@ LOGO_FILE = {
     "华语地方频道": "local_zh.png", "英语新闻": "news_en.png",
     "英语影视娱乐": "movie_en.png", "英语生活纪实": "lifestyle_en.png",
     "英语音乐儿童": "music_en.png", "英语综合": "general_en.png",
+    "国际频道": "international.png",
 }
 ORDER = list(ICON.keys())
 ALLOWED_COUNTRY = {"CN", "HK", "MO", "TW", "SG", "MY", "US", "GB", "CA",
@@ -115,28 +116,56 @@ def parse_final():
     return lines, entries
 
 
+CATEGORY_CN = {
+    "华语地方及其他": "华语地方频道",
+    "General": "英语综合", "Entertainment": "英语影视娱乐", "Undefined": "英语综合",
+    "Series": "英语影视娱乐", "Business": "英语新闻", "Cooking": "英语生活纪实",
+    "Travel": "英语生活纪实", "News": "英语新闻", "Music": "英语音乐儿童",
+    "Movie": "英语影视娱乐", "Kids": "英语音乐儿童", "Sports": "英语新闻",
+}
+ZH_COUNTRIES = {"CN", "HK", "MO", "TW", "SG", "MY"}
+ZH_REGIONS = {"中国", "内地", "大陆", "香港", "澳门", "台湾", "新加坡", "马来西亚"}
+FOREIGN_REGIONS = {"乔丹", "约旦", "吉尔吉斯斯坦", "巴西", "摩尔多瓦共和国", "俄罗斯",
+                   "日本", "韩国", "印度", "泰国", "越南", "德国", "法国", "西班牙",
+                   "葡萄牙", "土耳其", "伊朗", "伊拉克", "叙利亚", "哈萨克斯坦",
+                   "白俄罗斯", "塞尔维亚", "克罗地亚", "罗马尼亚", "匈牙利", "波兰",
+                   "希腊", "意大利", "荷兰", "瑞典", "挪威", "芬兰", "丹麦", "捷克",
+                   "斯洛伐克", "缅甸", "柬埔寨", "菲律宾", "印尼", "巴基斯坦"}
+GLOBAL_TOKENS = ("CGTN", "CNA", "VOA", "NHK World", "KBS World", "Arirang",
+                 "France 24", "Al Jazeera", "BBC World", "CNN", "DW", "TVBS Asia",
+                 "Aniplus", "meWATCH", "Channel 8", "OAN", "新唐人", "国际",
+                 "世界", "全球", "亚洲")
+
+
 def refine_category(name, old, match):
-    if old != "华语地方及其他":
-        return old, False
-    if CJK.search(name):
-        if any(k in name for k in ("新闻", "资讯", "报道")):
-            return "华语新闻", True
-        if any(k in name for k in ("电影", "剧场", "综艺", "卡通", "少儿", "音乐", "纪录", "影视", "春晚")):
-            return "华语影视娱乐", True
-        return "华语地方频道", True
     country = (match or {}).get("country", "")
-    if country in {"CN", "HK", "MO", "TW", "SG", "MY"}:
-        return "华语地方频道", True
     low = name.lower()
-    if any(k in low for k in ("news", "cna", "bloomberg", "cnbc")):
-        return "英语新闻", True
-    if any(k in low for k in ("kids", "cartoon", "nick", "music", "movie", "film", "tv", "entertain", "show", "series")):
+    base = CATEGORY_CN.get(old, old)
+    prefix = re.match(r"^\[([^\]]+)\]", name)
+    foreign_prefix = bool(prefix and prefix.group(1) not in ZH_REGIONS)
+    if base in ("央视", "省级卫视", "港澳台", "华语新闻", "华语影视娱乐"):
+        return ("国际频道", True) if foreign_prefix else (base, False)
+    if foreign_prefix:
+        return "国际频道", True
+    if base == "华语地方频道":
+        if any(k in name for k in GLOBAL_TOKENS) or any(k.lower() in low for k in GLOBAL_TOKENS):
+            return "国际频道", True
+        if CJK.search(name):
+            if any(k in name for k in ("新闻", "资讯", "报道")):
+                return "华语新闻", True
+            if any(k in name for k in ("电影", "剧场", "综艺", "卡通", "少儿", "音乐", "纪录", "影视", "春晚")):
+                return "华语影视娱乐", True
+            return "华语地方频道", False
+        if any(k in low for k in ("news", "cna", "bloomberg", "cnbc", "cgtn")):
+            return "英语新闻", True
         if any(k in low for k in ("kids", "cartoon", "nick", "music")):
             return "英语音乐儿童", True
-        return "英语影视娱乐", True
-    if any(k in low for k in ("life", "doc", "food", "travel", "history", "science", "health", "home", "garden")):
-        return "英语生活纪实", True
-    return "英语综合", True
+        if any(k in low for k in ("movie", "film", "tv", "entertain", "show", "series")):
+            return "英语影视娱乐", True
+        if any(k in low for k in ("life", "doc", "food", "travel", "history", "science", "health", "home", "garden")):
+            return "英语生活纪实", True
+        return "英语综合", True
+    return base, False
 
 
 def main():
