@@ -1,0 +1,519 @@
+# -*- coding: utf-8 -*-
+"""IPTV 源盘点 / 去重 / 过滤 / 分类 / 连通性测试 / 生成电视端 m3u8。
+
+用法：python build_iptv.py
+产物写在本脚本所在目录及上级工作区根目录。
+"""
+import os
+import re
+import csv
+import json
+import time
+import unicodedata
+import urllib.request
+from collections import defaultdict, Counter
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+WORK = os.path.join(ROOT, "_整理工作")
+FINAL = os.path.join(ROOT, "IPTV_华语英语_整理版.m3u8")
+EXTS = (".m3u8", ".m3u", ".txt")
+
+CJK = re.compile(r"[\u4e00-\u9fff]")
+EXTINF_RE = re.compile(r"^#EXTINF:(-?\d+)\s*(.*?),(.*)$")
+ATTR_RE = re.compile(r'([\w-]+)="([^"]*)"')
+
+ADULT_RE = re.compile(
+    r"成人|色情|艳|熟女|偷拍|成人台|porn|xxx|18\+|adult|erotic|sex|swinger|fetish", re.I)
+SPORT_RE = re.compile(
+    r"体育|足球|篮球|排球|网球|高尔夫|赛车|台球|斯诺克|乒乓|羽球|棋牌|钓鱼|赛马|奥运|健身|"
+    r"中超|英超|西甲|意甲|德甲|欧冠|世界杯|\bSports?\b|"
+    r"NBA|NFL|MLB|F1|ESPN|Eurosport|beIN\s*Sports|Fox\s*Sports|Sky\s*Sports|Star\s*Sports|"
+    r"Gol\s*TV|CCTV-?5|体育竞技|体育直播", re.I)
+LOW_RE = re.compile(
+    r"480p|576p|360p|240p|144p|标清|流畅|普清|低清|\bSD\b|\blow\b|lowlow|"
+    r"/400/|/800/|/1200/|400\.m3u8|800\.m3u8|1200\.m3u8|576\.m3u8", re.I)
+NOT24_RE = re.compile(r"Not\s*24/7|可能停播|测试频道", re.I)
+JUNK_RE = re.compile(
+    r"^(?:akamaized|akamaihd|amagi|cloudfront|streamlock|streamingfast|mediadesk|my ?stream|"
+    r"unknown|undefined|null|none|com|net|org|live\d*|mono|legacyhls|ram|like gecko|chrome|"
+    r"\d+|\W+|[a-z]\b)(?:\s+[a-z0-9\[\]]{1,3})*$", re.I)
+FOREIGN_RE = re.compile(
+    r"Arabic|French|Deutsch|German|Spanish|Latino|Hispano|Portuguese|Brazil|Russia|Mir|"
+    r"Cyprus|Balkan|Kerala|India|Indian|NDTV|Mathrubhumi|Pratidin|Turkey|Turkish|Thai|"
+    r"Vietnam|Indonesia|Japan|Korea|Persian|Iran|Hebrew|Greek|Romanian|Hungarian|Polish|"
+    r"Ukraine|Serbia|Croatia|Czech|Slovak|Sweden|Norway|Finland|Denmark|Netherlands|"
+    r"Italian|France 24 (Arabic|French)|DW (Arabic|Deutsch)|Al Araby|"
+    r"Pashto|Arabiya|Arabia|Bulgaria|Turkmenistan|Urdu|Bengali|Tamil|Telugu|Kannada|"
+    r"Marathi|Punjabi|Sinhala|Nepali|Burmese|Khmer|Lao|Farsi|Greek|Hungarian|Russian|"
+    r"Swedish|Norwegian|Finnish|Danish|Dutch|Polish|Romanian|Serbian|Croatian|Czech|"
+    r"Slovak|Turkish|Mundial|Deportes|Frecuencia|Bulgary|Adria|\bSub\b", re.I)
+ZH_FOREIGN_RE = re.compile(
+    r"土库曼斯坦|俄罗斯|乌克兰|印度|阿拉伯|韩国|日本|泰国|越南|德国|法国|西班牙|葡萄牙|"
+    r"土耳其|伊朗|伊拉克|叙利亚|哈萨克斯坦|白俄罗斯|塞尔维亚|克罗地亚|罗马尼亚|匈牙利|"
+    r"波兰|希腊|意大利|荷兰|瑞典|挪威|芬兰|丹麦|捷克|斯洛伐克|缅甸|柬埔寨")
+ZH_OK_RE = re.compile(r"卫视|电视台|新闻|资讯|综合|频道|剧场|综艺|电影|少儿|音乐|央视|CCTV|"
+                      r"华语|中文|国语|粤语|香港|澳门|台湾|戏曲|纪录|生活|经济|财经|科技")
+
+# 仅保留可确认的英语频道，并给出中文译名
+ENGLISH_MAP = [
+    (r"^BBC(?:\s|$)", "英国广播公司"),
+    (r"^CNN(?:\s|$)", "有线电视新闻网"),
+    (r"^CNBC(?:\s|$)", "消费者新闻与商业频道"),
+    (r"^Bloomberg(?:\s|$)", "彭博社"),
+    (r"^Reuters(?:\s|$)", "路透社"),
+    (r"^Sky\s+News", "天空新闻"),
+    (r"^Newsmax\s+TV", "新闻极限电视台"),
+    (r"^Euronews", "欧洲新闻台"),
+    (r"^Al\s+Jazeera\s+English", "半岛电视台英语频道"),
+    (r"^DW(?:\s+English|\s*$)", "德国之声英语频道"),
+    (r"^France\s+24(?:\s+English|\s*$)", "法国24英语频道"),
+    (r"^NHK\s+World(?:\s+Japan|\s*$)", "日本放送协会世界频道"),
+    (r"^CNA(?:\s|$)|Channel\s+NewsAsia", "亚洲新闻台"),
+    (r"^TVB\s+News", "电视广播有限公司新闻台"),
+    (r"^ABC(?:\s|\()", "美国广播公司"),
+    (r"^NBC(?:\s|\()", "全国广播公司"),
+    (r"^CBS(?:\s|\()", "哥伦比亚广播公司"),
+    (r"^PBS(?:\s|\()", "公共广播公司"),
+    (r"^Fox(?:\s|\()", "福克斯"),
+    (r"^MTV(?:\s|\()", "音乐电视网"),
+    (r"^VH1(?:\s|\()", "VH1音乐频道"),
+    (r"^HBO(?:\s|\()", "家庭影院频道"),
+    (r"^Showtime(?:\s|\()", "showtime影视台"),
+    (r"^Starz(?:\s|\()", "Starz影视台"),
+    (r"^Cinemax(?:\s|\()", "电影频道"),
+    (r"^Discovery(?:\s|\()", "探索频道"),
+    (r"^NATGEO|^National\s+Geographic", "国家地理频道"),
+    (r"^History(?:\s|\()", "历史频道"),
+    (r"^A&E(?:\s|\()", "美国娱乐与艺术频道"),
+    (r"^Bravo(?:\s|\()", "Bravo娱乐频道"),
+    (r"^USA\s+Network", "美国电视网"),
+    (r"^TNT(?:\s|\()", "特纳电视网"),
+    (r"^TBS(?:\s|\()", "特纳广播系统频道"),
+    (r"^AMC(?:\s|\()", "AMC影视频道"),
+    (r"^FX(?:X)?(?:\s|\()", "FX影视频道"),
+    (r"^SYFY|^Sci\s*Fi", "科幻频道"),
+    (r"^Freeform(?:\s|\()", "自由形态频道"),
+    (r"^Hallmark(?:\s|\()", "霍尔马克频道"),
+    (r"^Lifetime(?:\s|\()", "人生频道"),
+    (r"^E!(?:\s|\()", "E!娱乐频道"),
+    (r"^Nickelodeon|^Nick\s+Jr\.", "尼克频道"),
+    (r"^Cartoon\s+Network", "卡通频道"),
+    (r"^Disney(?:\s|\()", "迪士尼频道"),
+    (r"^Baby\s*TV|BABYTV", "婴幼儿电视台"),
+    (r"^Boomerang", "回旋镖卡通频道"),
+    (r"^CBBC|^CBeebies", "英国广播公司儿童频道"),
+    (r"^Travel\s+Adventure", "旅行探险频道"),
+    (r"^Food\s+Network", "美食频道"),
+    (r"^TLC(?:\s|\()", "TLC生活频道"),
+    (r"^HGTV", "家居与庭院频道"),
+    (r"^Animal\s+Planet", "动物星球频道"),
+    (r"^Science\s+Channel", "科学频道"),
+    (r"^AXN(?:\s|\()", "AXN动作频道"),
+    (r"^Retro\s+Music\s+Television", "复古音乐电视"),
+    (r"^30A\s+Music", "30A音乐频道"),
+    (r"^Music\s+Top", "巅峰音乐频道"),
+    (r"^Qmusic", "Q音乐频道"),
+    (r"^AXS\s*TV", "AXS电视网"),
+    (r"^BRAVO", "Bravo娱乐频道"),
+    (r"^FREEFORM", "自由形态频道"),
+    (r"^RMC\s*D[ée]couverte", "RMC探索频道"),
+    (r"^SONY\s+SCI\s*FI", "索尼科幻频道"),
+    (r"^TVB", "电视广播有限公司频道"),
+    (r"^Eagle\s+News", "鹰新闻频道"),
+    (r"^Crypto\s*TV|Bloomberg\s*TV", "财经电视"),
+]
+ENGLISH_MAP = [(re.compile(p, re.I), t) for p, t in ENGLISH_MAP]
+
+CATEGORY_ORDER = ["央视", "省级卫视", "港澳台", "华语新闻", "华语影视娱乐",
+                  "华语地方及其他", "英语新闻", "英语影视娱乐", "英语综合"]
+
+
+def safe_name(name):
+    name = unicodedata.normalize("NFKC", name).strip()
+    name = re.sub(r"[（(](?:\d{3,4}p|Not\s*24/7|Geo-blocked)[)）]", "", name, flags=re.I)
+    name = re.sub(r"\[(?:Not\s*24/7|Geo-blocked)\]", "", name, flags=re.I)
+    name = re.sub(r"\|\s*Source\s*\d+", "", name, flags=re.I)
+    return re.sub(r"\s+", " ", name).strip()
+
+
+def norm_name(name):
+    n = safe_name(name).lower()
+    n = re.sub(r"[（(].*?[)）]|\[.*?\]", "", n)
+    n = re.sub(r"[\s_\-—+·]+", "", n)
+    n = re.sub(r"\d+$", "", n)
+    return n
+
+
+def norm_url(url):
+    return re.sub(r"#.*$", "", url.strip()).lower().rstrip("/")
+
+
+def parse_file(path):
+    try:
+        raw = open(path, "rb").read()
+    except Exception:
+        return [], []
+    text = raw.decode("utf-8-sig", "ignore")
+    lines = text.splitlines()
+    tvg_urls = []
+    for line in lines[:3]:
+        m = re.search(r'x-tvg-url="([^"]+)"', line, re.I)
+        if m:
+            tvg_urls.extend([x.strip() for x in m.group(1).split(",") if x.strip()])
+    entries, cur = [], None
+    for line in lines:
+        s = line.strip()
+        if s.lower().startswith("#extinf:"):
+            m = EXTINF_RE.match(s)
+            if m:
+                attrs = dict(ATTR_RE.findall(m.group(2)))
+                cur = {"name": safe_name(m.group(3)), "attrs": attrs,
+                       "duration": m.group(1), "extra": []}
+        elif cur is not None and (s.startswith("#") or not s):
+            cur["extra"].append(s)
+        elif cur is not None:
+            cur["url"] = s
+            entries.append(cur)
+            cur = None
+    return tvg_urls, entries
+
+
+def english_translation(name):
+    for pat, zh in ENGLISH_MAP:
+        if pat.search(name):
+            return zh
+    return None
+
+
+def effective_name(name):
+    """“中文前缀 + 英文频道名”按英文频道处理，返回（原名，译名，是否英文）。"""
+    parts = re.split(r"\s*\+\s*", name)
+    if len(parts) > 1:
+        suffix = parts[-1].strip()
+        if not CJK.search(suffix) and re.fullmatch(r"[\x20-\x7e]+", suffix):
+            trans = english_translation(suffix)
+            if trans:
+                return suffix, trans, True
+    is_cjk = bool(CJK.search(name))
+    return name, (None if is_cjk else english_translation(name)), not is_cjk
+
+
+def classify(name, group, lang):
+    g = group or ""
+    if lang == "zh":
+        if any(k in g for k in ("央视", "中央", "CCTV")) or re.search(r"CCTV|央视", name, re.I):
+            return "央视"
+        if "卫视" in name or "省级" in g:
+            return "省级卫视"
+        if any(k in g for k in ("港澳台", "香港", "澳门", "台湾")):
+            return "港澳台"
+        if "新闻" in name or "新闻" in g or re.search(r"News", g, re.I):
+            return "华语新闻"
+        if any(k in name + g for k in ("电影", "剧场", "综艺", "影视", "卡通", "少儿", "音乐", "春晚", "纪实")):
+            return "华语影视娱乐"
+        return "华语地方及其他"
+    if any(k in name for k in ("Kids", "Cartoon", "Nickelodeon", "Music", "Movie", "Film",
+                               "Food", "Comedy", "Home", "Garden", "Top Gear", "Discovery",
+                               "History", "Geographic", "Disney", "J2", "TVBS")):
+        return "英语影视娱乐"
+    if any(k in name + g for k in ("News", "新闻", "资讯", "CNBC", "Bloomberg", "CNA", "DW")):
+        return "英语新闻"
+    return "英语综合"
+
+
+def url_score(u):
+    s = 0
+    if u.lower().startswith("https://"):
+        s += 4
+    if re.search(r"1080|2160|4k", u, re.I):
+        s += 3
+    elif re.search(r"720", u, re.I):
+        s += 2
+    if "udp://" in u.lower() or "rtmp://" in u.lower():
+        s -= 5
+    return s
+
+
+def filter_reason(entry):
+    name = entry["name"]
+    g = entry["attrs"].get("group-title", "")
+    u = entry.get("url", "")
+    blob = name + " " + g + " " + u
+    if ADULT_RE.search(blob):
+        return "成人内容"
+    if SPORT_RE.search(blob):
+        return "体育频道"
+    if LOW_RE.search(blob):
+        return "低清晰度"
+    if FOREIGN_RE.search(name + " " + g):
+        return "非华语/英语"
+    if not CJK.search(name) and not re.fullmatch(r"[\x20-\x7e]+", name):
+        return "非华语/英语"
+    if CJK.search(name):
+        if JUNK_RE.match(name):
+            return "无效频道名"
+        parts = re.split(r"\s*\+\s*", name)
+        if len(parts) > 1 and re.fullmatch(r"[\x20-\x7e]+", parts[-1].strip()):
+            suffix = parts[-1].strip()
+            if FOREIGN_RE.search(suffix):
+                return "非华语/英语"
+            if english_translation(suffix) is None:
+                return "非华语/英语或无法译名"
+        if ZH_FOREIGN_RE.search(name) and not ZH_OK_RE.search(name):
+            return "非华语/英语"
+        return ""
+    if JUNK_RE.match(name) or len(name) < 3 or re.search(r"m3u8|http|gecko|/|\b[a-z]\b", name, re.I):
+        return "无效频道名"
+    if FOREIGN_RE.search(name + " " + g):
+        return "非华语/英语"
+    if english_translation(name) is None:
+        return "非华语/英语或无法译名"
+    return ""
+
+
+def probe(url):
+    if not re.match(r"^https?://", url, re.I):
+        return False, "非HTTP协议，本机无法验证"
+    host = re.sub(r"^(https?://[^/]+).*$", r"\1", url)
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (Linux; Android 11; K) AppleWebKit/537.36 Chrome/120.0 Mobile Safari/537.36",
+        "Referer": host + "/",
+        "Accept": "*/*",
+    })
+    try:
+        with urllib.request.urlopen(req, timeout=5) as r:
+            code = getattr(r, "status", 200)
+            if code not in (200, 206):
+                return False, "HTTP %s" % code
+            data = r.read(64)
+            if not data:
+                return False, "空响应"
+            return True, "HTTP %s" % code
+    except Exception as e:
+        return False, type(e).__name__ + ": " + str(e)[:80]
+
+
+def main():
+    t0 = time.time()
+    os.makedirs(WORK, exist_ok=True)
+    source_rows, all_entries, tvg_urls = [], [], []
+    for dp, dns, fns in os.walk(ROOT):
+        dns[:] = [d for d in dns if d not in ("_整理工作", ".workbuddy-ai")]
+        for fn in sorted(fns):
+            if not fn.lower().endswith(EXTS):
+                continue
+            if os.path.abspath(os.path.join(dp, fn)) == os.path.abspath(FINAL):
+                continue
+            p = os.path.join(dp, fn)
+            head = open(p, "rb").read(256).decode("utf-8-sig", "ignore").upper()
+            if not (fn.lower().endswith((".m3u8", ".m3u")) or "#EXTM3U" in head):
+                continue
+            tvg, entries = parse_file(p)
+            tvg_urls.extend(tvg)
+            source_rows.append([os.path.relpath(p, ROOT), len(entries), os.path.getsize(p)])
+            for e in entries:
+                e["source"] = os.path.relpath(p, ROOT)
+                all_entries.append(e)
+
+    with open(os.path.join(WORK, "源文件盘点.csv"), "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.writer(f)
+        w.writerow(["源文件", "频道条目数", "文件字节数"])
+        w.writerows(source_rows)
+
+    # 同一地址视为重复：每个地址只保留一条最优记录
+    by_url = defaultdict(list)
+    for e in all_entries:
+        if e.get("url"):
+            by_url[norm_url(e["url"])].append(e)
+    url_canon = {}
+    for k, group in by_url.items():
+        group.sort(key=lambda e: (bool(CJK.search(e["name"])), bool(e["attrs"].get("tvg-logo")),
+                                  len(e["name"]), url_score(e.get("url", ""))), reverse=True)
+        url_canon[k] = group[0]
+
+    # 同一频道名视为重复：合并所有备用地址，最终只输出一条
+    by_name = defaultdict(list)
+    for e in all_entries:
+        if e.get("url"):
+            by_name[norm_name(effective_name(e["name"])[0])].append(e)
+
+    candidates, deleted = [], []
+    used_urls = set()
+    ranked = []
+    for key, group in by_name.items():
+        group.sort(key=lambda e: (bool(CJK.search(e["name"])), bool(e["attrs"].get("tvg-logo")),
+                                  url_score(e.get("url", "")), len(e["name"])), reverse=True)
+        best = group[0]
+        ranked.append(((bool(CJK.search(best["name"])), bool(best["attrs"].get("tvg-logo")),
+                        url_score(best.get("url", ""))), key, group))
+    ranked.sort(key=lambda x: x[0], reverse=True)
+    for _, key, group in ranked:
+        canonical = group[0]
+        reason = filter_reason(canonical)
+        if reason:
+            for e in group:
+                deleted.append([e["name"], e.get("url", ""), reason, e["source"]])
+            continue
+        all_aliases = []
+        for e in group:
+            u = norm_url(e.get("url", ""))
+            if u and u not in all_aliases:
+                all_aliases.append(u)
+        all_aliases.sort(key=lambda u: (u == norm_url(canonical.get("url", "")), url_score(u)),
+                         reverse=True)
+        aliases = [u for u in all_aliases if u not in used_urls]
+        if not aliases:
+            for e in group:
+                deleted.append([e["name"], e.get("url", ""), "播放地址重复合并", e["source"]])
+            continue
+        for u in aliases[:3]:
+            used_urls.add(u)
+        eff_name, translation, is_en = effective_name(canonical["name"])
+        zh = not is_en
+        display = canonical["name"] if zh else "%s-%s" % (eff_name, translation)
+        category = classify(eff_name, canonical["attrs"].get("group-title", ""),
+                            "en" if is_en else "zh")
+        candidates.append({
+            "key": key, "name": canonical["name"], "display": display,
+            "translation": translation, "lang": "zh" if zh else "en",
+            "category": category, "tvg_id": canonical["attrs"].get("tvg-id", canonical["name"]),
+            "logo": canonical["attrs"].get("tvg-logo", ""),
+            "group": canonical["attrs"].get("group-title", ""),
+            "aliases": aliases[:3], "source": canonical["source"],
+        })
+
+    with open(os.path.join(WORK, "候选频道.json"), "w", encoding="utf-8") as f:
+        json.dump(candidates, f, ensure_ascii=False, indent=1)
+
+    # 先测试首选地址，失败再测试备用地址（每个频道最多 2 条）
+    cache_path = os.path.join(WORK, "url_test_cache.json")
+    url_result = {}
+    if os.path.exists(cache_path):
+        try:
+            url_result = json.load(open(cache_path, encoding="utf-8"))
+            url_result = {k: tuple(v) for k, v in url_result.items()}
+        except Exception:
+            url_result = {}
+    todo = []
+    for c in candidates:
+        for u in c["aliases"][:2]:
+            if u not in url_result:
+                todo.append(u)
+    print("待测试地址 %d 条（新增），候选频道 %d 个" % (len(todo), len(candidates)), flush=True)
+    done = 0
+    with ThreadPoolExecutor(max_workers=64) as pool:
+        futures = {pool.submit(probe, u): u for u in todo}
+        for fut in as_completed(futures):
+            u = futures[fut]
+            try:
+                url_result[u] = fut.result()
+            except Exception as e:
+                url_result[u] = (False, type(e).__name__)
+            done += 1
+            if done % 500 == 0:
+                print("已测试 %d/%d" % (done, len(todo)), flush=True)
+    with open(cache_path, "w", encoding="utf-8") as f:
+        json.dump(url_result, f, ensure_ascii=False)
+
+    kept, test_rows, test_deleted = [], [], []
+    for c in candidates:
+        chosen, status = "", ""
+        for u in c["aliases"][:2]:
+            ok, msg = url_result.get(u, (False, "未测试"))
+            test_rows.append([c["name"], u, "可用" if ok else "不可用", msg])
+            if ok:
+                chosen, status = u, msg
+                break
+        if not chosen:
+            test_deleted.append([c["name"], c["aliases"][0], "网络测试不可用", status])
+            continue
+        c["url"] = chosen
+        c["test_status"] = status
+        kept.append(c)
+
+    # 最终重名加数字后缀；英文频道统一“原名-中文译名”
+    used_display = Counter()
+    renames = []
+    for c in kept:
+        if c["lang"] == "en" and c["translation"]:
+            renames.append([c["name"], c["name"], c["display"], c["url"]])
+        base = c["display"]
+        used_display[base] += 1
+        n = used_display[base]
+        if n > 1:
+            c["display"] = "%s %d" % (base, n)
+            renames.append([c["name"], base, c["display"], c["url"]])
+
+    kept.sort(key=lambda c: (CATEGORY_ORDER.index(c["category"]), c["display"]))
+
+    epg = []
+    for u in tvg_urls:
+        if u not in epg:
+            epg.append(u)
+    lines = ["#EXTM3U x-tvg-url=\"%s\"" % ",".join(epg)]
+    for c in kept:
+        attrs = 'tvg-id="%s" tvg-logo="%s" group-title="%s"' % (
+            c["tvg_id"].replace('"', ""), c["logo"].replace('"', ""), c["category"])
+        lines.append("#EXTINF:-1 %s,%s" % (attrs, c["display"]))
+        lines.append("#EXTGRP:%s" % c["category"])
+        lines.append(c["url"])
+    with open(FINAL, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(lines) + "\n")
+
+    def write_csv(name, header, rows):
+        with open(os.path.join(WORK, name), "w", newline="", encoding="utf-8-sig") as f:
+            w = csv.writer(f)
+            w.writerow(header)
+            w.writerows(rows)
+
+    kept_keys = {c["key"] for c in kept}
+    failed_keys = {c["key"] for c in candidates} - kept_keys
+    selected = Counter((c["key"], norm_url(c["url"])) for c in kept)
+    kept_urls = {norm_url(c["url"]) for c in kept}
+    deleted_all = []
+    for e in all_entries:
+        key = norm_name(effective_name(e["name"])[0])
+        u = norm_url(e.get("url", ""))
+        pair = (key, u)
+        if selected[pair] > 0:
+            selected[pair] -= 1
+            continue
+        r = filter_reason(e)
+        if not r:
+            if u in kept_urls:
+                r = "同播放地址重复合并"
+            elif key in kept_keys:
+                r = "未采用备用地址"
+            elif key in failed_keys:
+                r = "网络测试不可用"
+            else:
+                r = "同频道名重复合并"
+        deleted_all.append([e["name"], e.get("url", ""), r, e["source"]])
+
+    write_csv("删除清单.csv", ["频道名", "播放地址", "删除原因", "来源文件"], deleted_all)
+    write_csv("重命名清单.csv", ["原频道名", "原显示名", "最终显示名", "播放地址"], renames)
+    write_csv("测试明细.csv", ["频道名", "播放地址", "结果", "详情"], test_rows)
+    write_csv("保留清单.csv", ["分类", "频道名", "最终显示名", "语言", "播放地址", "Logo", "测试结果"],
+              [[c["category"], c["name"], c["display"], c["lang"], c["url"], c["logo"], c["test_status"]]
+               for c in kept])
+
+    reason_counts = Counter(r[2] for r in deleted_all)
+    summary = {
+        "源文件数": len(source_rows),
+        "原始条目": len(all_entries),
+        "去重后候选": len(candidates),
+        "测试通过": len(kept),
+        "删除合计": len(deleted_all),
+        "删除原因": dict(reason_counts),
+        "重命名数": len(renames),
+        "EPG源数": len(epg),
+        "耗时秒": round(time.time() - t0, 1),
+    }
+    with open(os.path.join(WORK, "汇总.json"), "w", encoding="utf-8") as f:
+        json.dump(summary, f, ensure_ascii=False, indent=2)
+    print(json.dumps(summary, ensure_ascii=False, indent=2), flush=True)
+
+
+if __name__ == "__main__":
+    main()
