@@ -10,6 +10,7 @@ import csv
 import json
 import time
 import unicodedata
+import urllib.parse
 import urllib.request
 from collections import defaultdict, Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -44,7 +45,27 @@ RELIGION_RE = re.compile(
     r"\bJehovah\b|\bOrthodox\w*\b|\bHindu\w*\b|\bKrishna\b|\bJewish\b|\bJudaism\b|"
     r"\bRabbi\b|\bTemple\b|\bMosque\b|\bHalal\b|\bSharia\b|\bSermon\b|"
     r"\bWorship\b|\bEvangelical\b|\bVatican\b|\bPope\b|\bParish\b|"
-    r"\bMissionary\b|\bSalvation\b|\bMessiah\b|\bTrinity\b", re.I)
+    r"\bMissionary\b|\bSalvation\b|\bMessiah\b|\bTrinity\b|"
+    r"\bLLBN\b|\bBlessing\s+Nations\b|\bHis\s+Light\b|\bHis\s+Word\b|"
+    r"\bYesu\b|\bBhakti\b|\bSatsang\b", re.I)
+BEAUTIFUL_RE = re.compile(r"^\s*Beautiful\s+Life\s+TV\s*$", re.I)
+INDIA_NAME_RE = re.compile(
+    r"\b(?:Aaryaa|Aastha|ABP|Amrita|Anand|Arputhar|B4U|Bangla|Bhojpuri|Bharat|"
+    r"Chardikla|CTVN|Dheeran|Enterr\s*10|Fateh|Global\s+Punjab|Janam|Kalaignar|"
+    r"Kalika|Kannur|Kolkata|Madhimugam|Mazhavil|Nandighosha|Republic\s+Bangla|"
+    r"Sada\s+TV|Sana\s+TV|Sansad|Sanskar|Satsang|Shalom|Shubh|Sonic|Subin|Suriya|"
+    r"Taaza|Tabbar|UTV|Village\s+TV|WION|ZB\s+Bhakti|Zee)\b", re.I)
+UNSMOOTH_BLOCK_PATH = os.path.join(WORK, "data", "unsmooth_urls.txt")
+SMOOTH_RANK_CACHE = os.path.join(WORK, "smooth_rank_cache.json")
+MUSLIM_BLOCK_PATH = os.path.join(WORK, "data", "muslim_country_blocklist.txt")
+MUSLIM_NAME_RE = re.compile(
+    r"\b(?:Al[- ]?Jazeera|Al[- ]?Arabiya|Qatar|Dubai|Emirates|Saudi|Arab(?:ia|ian)?|"
+    r"Iran(?:ian)?|Turk(?:ish)?|Turkey|Anadolu|TRT|Pakistan|Bangladesh|Egypt|"
+    r"Morocco|Algeria|Tunisia|Libya|Jordan|Kuwait|Bahrain|Oman|Yemen|Lebanon|"
+    r"Syria|Afghanistan|Kazakhstan|Turkmen|Türkmen|Indonesia|Nusantara|Madani|"
+    r"Muslim|Islam|Quran|Koran|Halal)\b", re.I)
+MUSLIM_NAME_BLOCK = set()
+MUSLIM_ID_BLOCK = set()
 TARGET_RE = re.compile(r"CCTV\s*第一剧场", re.I)
 RADIO_RE = re.compile(
     r"FM\b|\bAM\b|收音机|收音|电台|网络广播|广播频率|"
@@ -225,6 +246,23 @@ def clean_display(name):
     return re.sub(r"\s+", " ", name).strip()
 
 
+def base_key(name):
+    trimmed = re.sub(r"\s+[\w\u00c0-\u024f]$", "", (name or "").strip())
+    normalized = unicodedata.normalize("NFKD", trimmed)
+    normalized = "".join(c for c in normalized if not unicodedata.combining(c))
+    return re.sub(r"[^0-9a-z\u4e00-\u9fff]+", "", normalized.lower())
+
+
+def channel_key(name, tvg_id=""):
+    m = re.search(r"CCTV-?(\d+)", name or "", re.I)
+    if m:
+        return "cctv" + m.group(1)
+    m = re.match(r"CCTV(\d+)$", tvg_id or "", re.I)
+    if m:
+        return "cctv" + m.group(1)
+    return base_key(name)
+
+
 def natural_key(s):
     return tuple(int(p) if p.isdigit() else p.lower() for p in re.split(r"(\d+)", s))
 
@@ -327,11 +365,56 @@ def url_score(u):
     return s
 
 
+def clarity_score(u):
+    blob = u.lower()
+    if re.search(r"2160|4k|uhd", blob):
+        return 4
+    if re.search(r"1080|fullhd|fhd", blob):
+        return 3
+    if re.search(r"720", blob):
+        return 2
+    if re.search(r"576|480", blob):
+        return 1
+    return 0
+
+
+def alias_rank(u, cache):
+    r = cache.get(norm_url(u), {})
+    ok = 1 if r.get("判定") == "流畅" else 0
+    speed = float(r.get("速率Mbps") or 0)
+    return (ok, round(speed, 3), clarity_score(u),
+            1 if u.lower().startswith("https://") else 0, url_score(u))
+
+
+def is_india_entry(entry):
+    name = entry["name"]
+    tid = entry["attrs"].get("tvg-id", "")
+    tname = entry["attrs"].get("tvg-name", "")
+    u = entry.get("url", "")
+    host = urllib.parse.urlparse(u).hostname or ""
+    if re.search(r"\.in$", tid, re.I):
+        return True
+    if INDIA_NAME_RE.search(name) or INDIA_NAME_RE.search(tname):
+        return True
+    if (not CJK.search(name) and re.search(r"(^|\.)in$|\.co\.in$", host, re.I)
+            and not re.search(r"\.[a-z]{2,3}$", tid, re.I)):
+        return True
+    return False
+
+
 def filter_reason(entry):
     name = entry["name"]
     g = entry["attrs"].get("group-title", "")
     u = entry.get("url", "")
     blob = name + " " + g + " " + u
+    if BEAUTIFUL_RE.search(name):
+        return "指定删除：宗教频道"
+    if is_india_entry(entry):
+        return "印度频道"
+    tid = entry["attrs"].get("tvg-id", "").lower()
+    if (norm_name(name) in MUSLIM_NAME_BLOCK or tid in MUSLIM_ID_BLOCK
+            or MUSLIM_NAME_RE.search(name) or MUSLIM_NAME_RE.search(tid)):
+        return "穆斯林国家频道"
     if TARGET_RE.search(name):
         return "指定删除频道"
     if RADIO_RE.search(name):
@@ -414,7 +497,15 @@ def probe(url):
 
 def main():
     t0 = time.time()
+    global MUSLIM_NAME_BLOCK, MUSLIM_ID_BLOCK
     os.makedirs(WORK, exist_ok=True)
+    if os.path.exists(MUSLIM_BLOCK_PATH):
+        for line in open(MUSLIM_BLOCK_PATH, encoding="utf-8"):
+            line = line.strip()
+            if line.startswith("name:"):
+                MUSLIM_NAME_BLOCK.add(line[5:])
+            elif line.startswith("id:"):
+                MUSLIM_ID_BLOCK.add(line[3:])
     source_rows, all_entries, tvg_urls = [], [], []
     for dp, dns, fns in os.walk(ROOT):
         dns[:] = [d for d in dns if d not in ("_整理工作", ".workbuddy-ai")]
@@ -527,9 +618,24 @@ def main():
             url_result = {k: tuple(v) for k, v in url_result.items()}
         except Exception:
             url_result = {}
+    blocked_urls = set()
+    if os.path.exists(UNSMOOTH_BLOCK_PATH):
+        blocked_urls = {x.strip().lower() for x in
+                        open(UNSMOOTH_BLOCK_PATH, encoding="utf-8") if x.strip()}
+    rank_cache = {}
+    if os.path.exists(SMOOTH_RANK_CACHE):
+        try:
+            rank_cache = json.load(open(SMOOTH_RANK_CACHE, encoding="utf-8"))
+        except Exception:
+            rank_cache = {}
+    for c in candidates:
+        c["aliases"].sort(key=lambda u: alias_rank(u, rank_cache), reverse=True)
     todo = []
     for c in candidates:
         for u in c["aliases"][:2]:
+            if norm_url(u) in blocked_urls:
+                url_result[u] = (False, "流畅实测不流畅")
+                continue
             if u not in url_result:
                 todo.append(u)
     print("待测试地址 %d 条（新增），候选频道 %d 个" % (len(todo), len(candidates)), flush=True)
@@ -584,7 +690,12 @@ def main():
             c["display"] = "%s %d" % (base, n)
             renames.append([c["name"], base, c["display"], c["url"]])
 
-    kept.sort(key=lambda c: (CATEGORY_ORDER.index(c["category"]), natural_key(c["display"])))
+    def kept_sort_key(c):
+        r = rank_cache.get(norm_url(c["url"]), {})
+        return (CATEGORY_ORDER.index(c["category"]),
+                natural_key(channel_key(c["display"], c["tvg_id"])),
+                -float(r.get("速率Mbps") or 0), -clarity_score(c["url"]))
+    kept.sort(key=kept_sort_key)
 
     epg = list(EPG_SOURCES)
     lines = ["#EXTM3U x-tvg-url=\"%s\"" % ",".join(epg)]

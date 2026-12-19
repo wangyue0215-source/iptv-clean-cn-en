@@ -1,0 +1,191 @@
+﻿同频道键,频道名,播放地址,速率Mbps,清晰度等级,判定
+cctv1,CCTV-1 综合频道,http://123.140.197.22/stream/1/play.m3u8,5.776,0,流畅
+cctv1,CCTV-1 G,http://112.46.85.60:8009/hls/501/index.m3u8,2.64,0,流畅
+cctv1,CCTV-1 D,http://183.129.255.66:8480/hls/1/index.m3u8,2.089,1,流畅
+cctv2,CCTV-2 K,http://222.223.41.27:8888/hls/2/index.m3u8,4.833,0,流畅
+cctv2,CCTV-2 财经频道,http://218.13.170.98:9901/tsfile/live/0002_1.m3u8,1.714,0,流畅
+cctv3,CCTV-3 C,http://222.223.41.27:8888/hls/3/index.m3u8,1.944,0,流畅
+cctv3,CCTV-3 F,http://59.39.89.130:60901/tsfile/live/0003_1.m3u8?key=txiptv&playlive=1&authid=0,1.734,0,流畅
+cctv3,CCTV-3 E,http://121.57.88.206:898/hls/3/index.m3u8,1.335,0,流畅
+cctv3,CCTV-3 H,http://120.198.95.220:9901/tsfile/live/1017_1.m3u8?key=txiptv&playlive=1&down=1,0.712,0,流畅
+cctv4,CCTV-4 E,http://36.136.38.87:9901/tsfile/live/0004_1.m3u8?key=txiptv&playlive=1&authid=0,0.629,0,流畅
+cctv4,CCTV-4 G,http://113.25.252.226:9901/tsfile/live/1008_1.m3u8?key=txiptv&playlive=1&authid=0,0.497,0,流畅
+cctv6,CCTV-6 C,http://121.57.88.206:898/hls/6/index.m3u8,8.247,0,流畅
+cctv6,CCTV-6 D,http://222.223.41.27:8888/hls/6/index.m3u8,1.491,0,流畅
+cctv8,CCTV-8 C,http://121.57.88.206:898/hls/8/index.m3u8,9.374,0,流畅
+cctv8,CCTV-8 D,http://222.223.41.27:8888/hls/8/index.m3u8,5.388,0,流畅
+cctv8,CCTV-8 E,http://153.0.171.163:9901/tsfile/live/1007_1.m3u8?key=txiptv&playlive=1&authid=0,2.778,0,流畅
+cctv8,CCTV-8 L,http://112.46.85.60:8009/hls/8/index.m3u8,1.402,0,流畅
+cctv9,CCTV-9 I,http://222.223.41.27:8888/hls/9/index.m3u8,7.778,0,流畅
+cctv9,CCTV-9 J,http://74.91.26.218:82/live/cctv9hd.m3u8,5.073,0,流畅
+cctv9,CCTV-9 D,http://153.0.171.163:9901/tsfile/live/1008_1.m3u8?key=txiptv&playlive=1&authid=0,2.914,0,流畅
+cctv11,CCTV-11 L,http://222.223.41.27:8888/hls/11/index.m3u8,1.526,0,流畅
+cctv11,CCTV-11 D,http://36.136.38.87:9901/tsfile/live/0011_1.m3u8?key=txiptv&playlive=1&authid=0,1.116,0,流畅
+cctv13,CCTV-13,https://event.pull.hebtv.com/jishi/cp1.m3u8,11.46,0,流畅
+cctv13,CCTV-13 C,http://222.223.41.27:8888/hls/13/index.m3u8,5.646,0,流畅
+cctv14,CCTV-14 G,http://222.223.41.27:8888/hls/14/index.m3u8,2.235,0,流畅
+cctv14,CCTV-14 E,http://36.136.38.87:9901/tsfile/live/0014_1.m3u8?key=txiptv&playlive=1&authid=0,0.726,0,流畅
+cctv15,CCTV-15 Q,http://222.223.41.27:8888/hls/15/index.m3u8,7.039,0,流畅
+cctv15,CCTV-15 G,http://153.0.171.163:9901/tsfile/live/1014_1.m3u8?key=txiptv&playlive=1&authid=0,2.702,0,流畅
+cctv15,CCTV-15 I,http://222.134.245.16:9901/tsfile/live/0015_1.m3u8,0.577,0,流畅
+cctv15,CCTV-15 F,http://36.136.38.87:9901/tsfile/live/0015_1.m3u8?key=txiptv&playlive=1&authid=0,0.544,0,流畅
+东南卫视,东南卫视 H,http://222.90.21.30:9901/hls/30/index.m3u8,8.264,0,流畅
+东南卫视,东南卫视 G,http://live.zohi.tv/video/s10001-fztv-3/index.m3u8,0.558,0,流畅
+北京卫视,北京卫视 Q,http://satellitepull.cnr.cn/live/wxbtv/playlist.m3u8,20.562,0,流畅
+北京卫视,北京卫视 K,http://36.136.38.87:9901/tsfile/live/0122_1.m3u8?key=txiptv&playlive=1&authid=0,0.733,0,流畅
+吉林卫视,吉林卫视 J,http://112.123.243.37:50085/tsfile/live/0116_1.m3u8?key=txiptv&playlive=0&authid=0,4.618,0,流畅
+吉林卫视,吉林卫视 K,http://36.136.38.87:9901/tsfile/live/0116_1.m3u8?key=txiptv&playlive=1&authid=0,0.794,0,流畅
+天津卫视,天津卫视 L,http://222.90.21.30:9901/hls/43/index.m3u8,2.982,0,流畅
+天津卫视,天津卫视 P,http://120.198.95.220:9901/tsfile/live/1067_1.m3u8?key=txiptv&playlive=1&down=1,0.69,0,流畅
+宁夏卫视,宁夏卫视 O,http://58.56.162.102:4466/newlive/live/hls/43/live.m3u8,5.449,0,流畅
+宁夏卫视,宁夏卫视 N,http://112.123.243.37:50085/tsfile/live/0125_1.m3u8?key=txiptv&playlive=0&authid=0,2.702,0,流畅
+山西卫视,山西卫视 9,http://119.39.9.8:9901/tsfile/live/0118_1.m3u8,0.786,0,流畅
+山西卫视,山西卫视 W,http://36.136.38.87:9901/tsfile/live/0118_1.m3u8?key=txiptv&playlive=1&authid=0,0.441,0,流畅
+广西卫视,广西卫视 N,http://113.25.252.226:9901/tsfile/live/1029_1.m3u8?key=txiptv&playlive=1&authid=0,0.904,0,流畅
+广西卫视,广西卫视 M,http://36.136.38.87:9901/tsfile/live/0113_1.m3u8?key=txiptv&playlive=1&authid=0,0.734,0,流畅
+广西卫视,广西卫视 K,http://120.198.95.220:9901/tsfile/live/1054_1.m3u8?key=txiptv&playlive=1&down=1,0.44,0,流畅
+新疆卫视,新疆卫视 N,http://59.39.89.130:60901/tsfile/live/0125_17.m3u8?key=txiptv&playlive=1&authid=0,1.516,0,流畅
+新疆卫视,新疆卫视 O,http://218.84.12.186:8001/hls/main/playlist.m3u8?zxinjd;http://218.84.12.186:8001/hls/main/playlist.m3u8zxinjd,1.463,0,流畅
+江苏卫视,江苏卫视 6,http://112.46.85.60:8009/hls/33/index.m3u8,3.347,0,流畅
+江苏卫视,江苏卫视 M,http://36.136.38.87:9901/tsfile/live/0127_1.m3u8?key=txiptv&playlive=1&authid=0,1.058,0,流畅
+河北卫视,河北卫视 M,http://222.90.21.30:9901/hls/44/index.m3u8,9.398,0,流畅
+河北卫视,河北卫视 R,http://event.pull.hebtv.com/jishi/weishi_tingyun.m3u8,6.173,0,流畅
+河北卫视,河北卫视 P,http://36.136.38.87:9901/tsfile/live/0117_1.m3u8?key=txiptv&playlive=1&authid=0,0.663,0,流畅
+河南卫视,河南卫视 J,http://222.90.21.30:9901/hls/31/index.m3u8,9.185,0,流畅
+河南卫视,河南卫视 P,http://36.136.38.87:9901/tsfile/live/0139_1.m3u8?key=txiptv&playlive=1&authid=0,0.731,0,流畅
+浙江卫视,浙江卫视 O,http://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8,16.866,3,流畅
+浙江卫视,浙江卫视 7,http://ali-m-l.cztv.com:80/channels/lantian/channel001/1080p.m3u8,14.969,3,流畅
+浙江卫视,浙江卫视 K,http://36.136.38.87:9901/tsfile/live/0124_1.m3u8?key=txiptv&playlive=1&authid=0,0.821,0,流畅
+甘肃卫视,甘肃卫视 8,http://218.13.170.98:9901/tsfile/live/0141_1.m3u8,0.608,0,流畅
+甘肃卫视,甘肃卫视 U,http://cssbyd.imwork.net:8082/hls/48/index.m3u8,0.402,0,流畅
+辽宁卫视,辽宁卫视 K,http://112.123.243.37:50085/tsfile/live/0126_1.m3u8?key=txiptv&playlive=0&authid=0,3.215,0,流畅
+辽宁卫视,辽宁卫视 N,http://36.136.38.87:9901/tsfile/live/0121_1.m3u8?key=txiptv&playlive=1&authid=0,0.467,0,流畅
+辽宁卫视,辽宁卫视 L,http://120.198.95.220:9901/tsfile/live/1051_1.m3u8?key=txiptv&playlive=1&down=1,0.458,0,流畅
+固镇新闻,固镇新闻 B,http://www.guzhenm.com:7001/hls/hd-live.m3u8?%e5%85%b3%e6%b3%a8%e5%be%ae%e4%bf%a1%e5%85%ac%e4%bc%97%e5%8f%b7[%e6%99%b4%e5%9b%ad],2.574,0,流畅
+固镇新闻,固镇新闻,http://www.guzhenm.com:7001/hls/hd-live.m3u8?zanhd,1.142,0,流畅
+格鲁吉亚,格鲁吉亚 C,https://tv.cdn.xsg.ge/imedihd/index.m3u8,10.168,0,流畅
+格鲁吉亚,格鲁吉亚 I,http://tv.cdn.xsg.ge/gpb-1tv/tracks-v1a1/index.m3u8,5.707,0,流畅
+格鲁吉亚,格鲁吉亚 J,http://tv.cdn.xsg.ge/gpb-1tv/tracks-v1a1/index.m3u8,5.707,0,流畅
+格鲁吉亚,格鲁吉亚 H,https://tv.cdn.xsg.ge/gpb-1tv/index.m3u8,5.314,0,流畅
+格鲁吉亚,格鲁吉亚 F,https://tv.cdn.xsg.ge/gpb-2tv/index.m3u8,4.85,0,流畅
+格鲁吉亚,格鲁吉亚,https://stream.sstv.ge/live/sstv/playlist.m3u8,2.742,0,流畅
+格鲁吉亚,格鲁吉亚 G,https://tv.cdn.xsg.ge/gpb-2tv/tracks-v1a1/mono.m3u8,2.658,0,流畅
+格鲁吉亚,格鲁吉亚 B,https://livestream.palitra.ge/hls/palitratv/index.m3u8,1.366,0,流畅
+全球新闻akamaized,🌍 全球新闻 akamaized i,https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8,23.319,0,流畅
+全球新闻akamaized,🌍 全球新闻 akamaized T,https://cdn-euronews.akamaized.net/live/eds/africanews-en/25049/index.m3u8,11.81,0,流畅
+全球新闻akamaized,🌍 全球新闻 akamaized S,https://cdn-euronews.akamaized.net/live/eds/africanews-fr/25050/index.m3u8,11.306,0,流畅
+全球新闻akamaized,🌍 全球新闻 akamaized J,https://nbculocallive.akamaized.net/hls/live/2037499/puertorico/stream1/master.m3u8,11.123,0,流畅
+全球新闻amagi,🌍 全球新闻 amagi I,https://amg01753-narrativeentert-popkids-lggb-xyy5k.amagi.tv/ts-eu-w1-n2/playlist/amg01753-narrativeentert-popkids-lggb/playlist.m3u8,14.0,0,流畅
+全球新闻amagi,🌍 全球新闻 amagi C,https://estrellanews-plex.amagi.tv/playlist.m3u8,13.47,0,流畅
+全球新闻amagi,🌍 全球新闻 amagi J,https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg02104-imagicommcommun-whbqbreaking-ono/playlist.m3u8,7.492,0,流畅
+全球新闻amagi,🌍 全球新闻 amagi K,http://redbox-blacknewschannel-xumo.amagi.tv/playlist.m3u8,7.456,0,流畅
+全球新闻live14,🌍 全球新闻 live14,http://news1.live14.com/stream/news1_hi.m3u8,26.089,0,流畅
+全球新闻live14,🌍 全球新闻 live14 B,http://news1.live14.com/stream/news1.m3u8,23.536,0,流畅
+30atv,30A TV,https://30a-tv.com/feeds/xodglobal/30atv.m3u8,2.484,0,流畅
+30atv,30A TV B,https://30a-tv.com/feeds/xodglobal/30atv.m3u8,2.484,0,流畅
+alhorreyatv,Al Horreya TV,http://media.smc-host.com:1935/alhorreya.tv/_definst_mp4:alhorreya3/playlist.m3u8,5.848,0,流畅
+alhorreyatv,Al Horreya TV B,http://media.smc-host.com:1935/alhorreya.tv/_definst_mp4:alhorreya3/playlist.m3u8,5.848,0,流畅
+alhiwar,Al-Hiwar,http://mn-nl.mncdn.com/alhiwar_live/smil:alhiwar.smil/chunklist.m3u8?v=1771904733&__mn_sid=13380223219124813958,18.747,0,流畅
+alhiwar,Al-Hiwar B,http://mn-nl.mncdn.com/alhiwar_live/smil:alhiwar.smil/chunklist.m3u8?v=1771904733&__mn_sid=13380223219124813958,18.747,0,流畅
+alcarriatv,Alcarria TV,http://217.182.77.27/live/alcarriatv-livestream.m3u8?fluxustv.m3u8,4.228,0,流畅
+alcarriatv,Alcarria TV B,http://217.182.77.27/live/alcarriatv-livestream.m3u8?fluxustv.m3u8,4.228,0,流畅
+bhtv,BHtv,http://cdn1.ujjina.com:1935/iptvbhtv/livebhtvtv/playlist.m3u8,2.285,0,流畅
+bhtv,BHtv B,http://cdn1.ujjina.com:1935/iptvbhtv/livebhtvtv/playlist.m3u8,2.285,0,流畅
+bhtv,BHtv C,http://cdn1.ujjina.com:1935/iptvbhtv/livebhtvtv/playlist.m3u8,2.285,0,流畅
+bhtv,BHtv D,http://cdn1.ujjina.com:1935/iptvbhtv/livebhtvtv/playlist.m3u8,2.285,0,流畅
+brtv,BRTV B,https://5bf7b725107e5.streamlock.net/brtv/brtv/playlist.m3u8,10.011,0,流畅
+brtv,BRTV,https://live.artidijitalmedya.com/artidijital_brtv/brtv/playlist.m3u8,2.47,0,流畅
+calitv,Cali TV,http://vbox.cehis.net/live-calitv/calitv1/chunklist_w1780377540.m3u8,3.341,0,流畅
+calitv,Cali TV B,http://vbox.cehis.net/live-calitv/calitv1/chunklist_w1780377540.m3u8,3.341,0,流畅
+canal,Canal I,https://streaming.canal-i.com/canal-i/live/master.m3u8,21.402,0,流畅
+canal,Canal 1,https://vid.canal1cr.com:3424/multi_live/play_720.m3u8,2.278,2,流畅
+corfutv,Corfu TV,https://itv.streams.ovh/corfuchannel/corfuchannel/playlist.m3u8,2.254,0,流畅
+corfutv,Corfu TV B,https://itv.streams.ovh/corfuchannel/corfuchannel/playlist.m3u8,2.254,0,流畅
+good好消息d频道,GOOD好消息 D频道 F,http://live.streamingfast.net/hls-live/goodtv/_definst_/liveevent/live-ch2-3.m3u8,24.76,0,流畅
+good好消息d频道,GOOD好消息 D频道 E,http://live.streamingfast.net/hls-live/goodtv/_definst_/liveevent/live-ch1-3.m3u8,23.333,0,流畅
+good好消息d频道,GOOD好消息 D频道 D,http://live.streamingfast.net/hls-live/goodtv/_definst_/liveevent/live-ch1-1.m3u8,21.263,0,流畅
+good好消息d频道,GOOD好消息 D频道 C,http://live.streamingfast.net/hls-live/goodtv/_definst_/liveevent/live-ch2-1.m3u8,19.775,0,流畅
+good好消息d频道,GOOD好消息 D频道 G,http://live.streamingfast.net/hls-live/goodtv/_definst_/liveevent/live-ch2-2.m3u8,19.465,0,流畅
+good好消息d频道,GOOD好消息 D频道,http://live-350k.streamingfast.net/hls-live/goodtv/_definst_/liveevent/live-ch2-1.m3u8,16.387,0,流畅
+good好消息d频道,GOOD好消息 D频道 B,http://live-350k.streamingfast.net/hls-live/goodtv/_definst_/liveevent/live-ch1-1.m3u8,16.219,0,流畅
+holvoettv,Holvoet TV,http://unlimited6-cl.dps.live/holvoettv/holvoettv.smil/holvoettv/livestream1/chunks.m3u8?,2.537,0,流畅
+holvoettv,Holvoet TV B,http://unlimited6-cl.dps.live/holvoettv/holvoettv.smil/holvoettv/livestream1/chunks.m3u8?,2.537,0,流畅
+holvoettv,Holvoet TV C,http://unlimited6-cl.dps.live/holvoettv/holvoettv.smil/holvoettv/livestream1/chunks.m3u8?,2.537,0,流畅
+kronehittv,KroneHit TV,http://bitcdn-kronehit.bitmovin.com/v2/hls/chunklist_b3128000.m3u8,3.073,0,流畅
+kronehittv,KroneHit TV B,http://bitcdn-kronehit.bitmovin.com/v2/hls/chunklist_b3128000.m3u8,3.073,0,流畅
+thewickedtunachannel,The Wicked Tuna Channel B,https://amg00353-lionsgatestudio-wickedtunase-samsungse-w4kcr.amagi.tv/playlist/amg00353-lionsgatestudio-wickedtunase-samsungse/playlist.m3u8,6.171,4,流畅
+thewickedtunachannel,The Wicked Tuna Channel 3,https://amg00353-lionsgatestudio-wickedtuna-samsunguk-ajti1.amagi.tv/playlist/amg00353-lionsgatestudio-wickedtuna-samsunguk/playlist.m3u8,6.116,0,流畅
+tv7colmar,TV7 Colmar,http://tv7.hdr-tv.com/live/tv7/livestream/playlist.m3u8,3.13,0,流畅
+tv7colmar,TV7 Colmar B,http://tv7.hdr-tv.com/live/tv7/livestream/playlist.m3u8,3.13,0,流畅
+ocko,Óčko,http://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_hq.m3u8,4.342,0,流畅
+ocko,Óčko B,http://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_hq.m3u8,4.342,0,流畅
+欧美cablecast,欧美 cablecast \,http://reflect-ccx.cablecast.tv/live-9/live/stream-1/live.m3u8,11.705,0,流畅
+欧美cablecast,欧美 cablecast O,https://reflect-vod-cmac.cablecast.tv/live-11/live/stream-3/live.m3u8,9.567,0,流畅
+欧美cablecast,欧美 cablecast W,https://reflect-communitytv.cablecast.tv/live-4/live/stream-2/live.m3u8,9.546,0,流畅
+欧美cablecast,欧美 cablecast P,https://reflect-vod-cmac.cablecast.tv/live-11/live/stream-2/live.m3u8,9.479,0,流畅
+欧美cablecast,欧美 cablecast c,https://reflect-brookline-interactive-group.cablecast.tv/live-5/live/stream-2/live.m3u8,9.367,0,流畅
+欧美cablecast,欧美 cablecast G,https://reflect-communitytv.cablecast.tv/live-5/live/stream-3/live.m3u8,9.141,0,流畅
+欧美cablecast,欧美 cablecast D,https://reflect-temecula.cablecast.tv/live-2/live/stream-1/live.m3u8,9.068,0,流畅
+欧美cablecast,欧美 cablecast X,https://irctv.cablecast.tv/live/stream-1/live.m3u8,9.046,0,流畅
+欧美cablecast,欧美 cablecast Q,https://reflect-vod-cmac.cablecast.tv/live-11/live/stream-1/live.m3u8,9.044,0,流畅
+欧美cablecast,欧美 cablecast b,https://reflect-brookline-interactive-group.cablecast.tv/live-4/live/stream-1/live.m3u8,8.962,0,流畅
+欧美cablecast,欧美 cablecast T,https://reflect-detroit-vod.cablecast.tv/live-3/live/stream-3/live.m3u8,8.829,0,流畅
+欧美cablecast,欧美 cablecast U,https://reflect-detroit-vod.cablecast.tv/live-9/live/stream-4/live.m3u8,8.774,0,流畅
+欧美cablecast,欧美 cablecast E,https://reflect-montgomerycommunitymedia.cablecast.tv/live-8/live/stream-3/live.m3u8,8.77,0,流畅
+欧美cablecast,欧美 cablecast `,https://reflect-stream-bronxnet.cablecast.tv/live-7/live/stream-3/live.m3u8,8.616,0,流畅
+欧美cablecast,欧美 cablecast L,https://reflect-hudsonctv.cablecast.tv/live-26/live/stream-5/live.m3u8,8.574,0,流畅
+欧美cablecast,欧美 cablecast R,https://reflect-fcpublicmedia.cablecast.tv/live-5/live/stream-1/live.m3u8,8.499,0,流畅
+欧美cablecast,欧美 cablecast M,https://reflect-hudsonctv.cablecast.tv/live-26/live/stream-2/live.m3u8,8.422,0,流畅
+欧美cablecast,欧美 cablecast _,https://reflect-communitytv.cablecast.tv/live-3/live/stream-1/live.m3u8,8.379,0,流畅
+欧美cablecast,欧美 cablecast a,https://reflect-stream-bronxnet.cablecast.tv/live-19/live/stream-2/live.m3u8,8.312,0,流畅
+欧美cablecast,欧美 cablecast V,https://reflect-detroit-vod.cablecast.tv/live-2/live/stream-6/live.m3u8,8.16,0,流畅
+欧美cablecast,欧美 cablecast Y,https://concordca.cablecast.tv/live/stream-2/live.m3u8,8.03,0,流畅
+欧美cablecast,欧美 cablecast ^,https://reflect-stream-bronxnet.cablecast.tv/live-18/live/stream-7/live.m3u8,7.848,0,流畅
+欧美cablecast,欧美 cablecast S,https://reflect-detroit-vod.cablecast.tv/live-10/live/stream-5/live.m3u8,7.711,0,流畅
+欧美cablecast,欧美 cablecast ],https://reflect-stream-bronxnet.cablecast.tv/live-16/live/stream-1/live.m3u8,6.0,0,流畅
+欧美castpin,欧美 castpin,https://mediaserver1.castpin.com/hls/telesahel/index.m3u8,2.099,0,流畅
+欧美castpin,欧美 castpin B,https://mediaserver1.castpin.com/hls/taltv/index.m3u8,1.24,0,流畅
+欧美frequency,欧美 frequency Y,https://linear-896.frequency.stream/dist/cineverse/896/hls/master/playlist.m3u8,65.537,0,流畅
+欧美frequency,欧美 frequency N,https://linear-476.frequency.stream/dist/glewedtv/476/hls/master/playlist.m3u8,40.293,0,流畅
+欧美frequency,欧美 frequency M,https://linear-476.frequency.stream/dist/xumo/476/hls/master/playlist.m3u8,39.574,0,流畅
+欧美frequency,欧美 frequency l,https://linear-475.frequency.stream/dist/glewedtv/475/hls/master/playlist.m3u8,33.862,0,流畅
+欧美frequency,欧美 frequency k,https://linear-475.frequency.stream/dist/xumo/475/hls/master/playlist.m3u8,33.016,0,流畅
+欧美frequency,欧美 frequency S,https://linear-897.frequency.stream/dist/cineverse/897/hls/master/playlist.m3u8,12.732,0,流畅
+欧美frequency,欧美 frequency c,https://linear-900.frequency.stream/dist/cineverse/900/hls/master/playlist.m3u8,12.577,0,流畅
+欧美frequency,欧美 frequency J,https://linear-190.frequency.stream/dist/xumo/190/hls/master/playlist.m3u8,11.934,0,流畅
+欧美frequency,欧美 frequency e,https://linear-593.frequency.stream/dist/xumo/593/hls/master/playlist.m3u8,11.337,0,流畅
+欧美frequency,欧美 frequency b,https://linear-82.frequency.stream/dist/localnow/82/hls/master/playlist.m3u8,9.021,0,流畅
+欧美frequency,欧美 frequency F,https://linear-1080.frequency.stream/dist/cineverse/1080/hls/master/playlist.m3u8,8.41,3,流畅
+欧美usastreams,欧美 usastreams B,https://k20.usastreams.com:8081/tvsur/index.m3u8,6.068,0,流畅
+欧美usastreams,欧美 usastreams C,https://k20.usastreams.com:8081/tvperuanisima/index.m3u8,5.77,0,流畅
+欧美workers,欧美 workers G,https://calm-forest-3478.cristianbracho904.workers.dev/master.m3u8,2.956,0,流畅
+欧美workers,欧美 workers E,https://raajjetv.yarr-myn.workers.dev/raajjetv.m3u8,2.621,0,流畅
+浙江经济,浙江经济 2,http://ali-m-l.cztv.com/channels/lantian/channel03/720p.m3u8,13.968,2,流畅
+浙江经济,浙江经济 B,https://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8?,11.877,3,流畅
+白银综合,白银综合 B,http://play.kankanlive.com/live/1720408089419110.m3u8,16.681,2,流畅
+白银综合,白银综合,https://play.kankanlive.com/live/1720408089419110.m3u8,12.258,2,流畅
+荥经综合,荥经综合 B,https://m3u8channel-yj.yunxya.com/nmip-media/channellive/channel101140/playlist.m3u8,3.181,0,流畅
+荥经综合,荥经综合,http://175.155.106.72:89/live1/live1.m3u8?zsicd,1.894,0,流畅
+中国其他台,🇨🇳 中国其他台 Æ,https://ali-m-l.cztv.com/channels/lantian/channel012/1080p.m3u8,14.075,3,流畅
+中国其他台,🇨🇳 中国其他台 Ó,https://ali-m-l.cztv.com/channels/lantian/channel002/1080p.m3u8,13.239,3,流畅
+中国其他台,🇨🇳 中国其他台 u,https://satellitepull.cnr.cn/live/wxlnjjtb/playlist.m3u8,13.18,0,流畅
+中国其他台,🇨🇳 中国其他台 s,https://satellitepull.cnr.cn/live/wxlnzhgb/playlist.m3u8,13.013,0,流畅
+中国其他台,🇨🇳 中国其他台 v,https://satellitepull.cnr.cn/live/wxlnwygb/playlist.m3u8,11.975,0,流畅
+中国其他台,🇨🇳 中国其他台 w,https://satellitepull.cnr.cn/live/wxlnjtgb/playlist.m3u8,11.78,0,流畅
+中国其他台,🇨🇳 中国其他台 ŧ,https://ali-m-l.cztv.com/channels/lantian/channel10/1080p.m3u8,11.46,3,流畅
+中国其他台,🇨🇳 中国其他台 Ǐ,http://video10.qtv.com.cn/drm/qtv2at/manifest.m3u8,6.166,0,流畅
+中国其他台,🇨🇳 中国其他台 ǎ,http://video10.qtv.com.cn/drm/qtv4at/manifest.m3u8,4.478,0,流畅
+中国其他台,🇨🇳 中国其他台 å,http://play.kankanlive.com/live/1711956137852982.m3u8,3.811,0,流畅
+中国其他台,🇨🇳 中国其他台 I,https://83awgyp5.live.sxmty.com/live/hls/6f6f4b36f9bd42628b718b595ba507ed/724b7e8907a8414d873eb2a2f69bfa18.m3u8?zshanxd,2.854,0,流畅
+中国其他台,🇨🇳 中国其他台 J,https://83awgyp5.live.sxmty.com/live/hls/6f6f4b36f9bd42628b718b595ba507ed/724b7e8907a8414d873eb2a2f69bfa18.m3u8,2.558,0,流畅
+中国其他台,🇨🇳 中国其他台 t,https://satellitepull.cnr.cn/live/wxlnxcgb/playlist.m3u8,2.082,0,流畅
+中国其他台,🇨🇳 中国其他台 Ę,http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/1425e1d505654cb48ba82b807b221193/1200.m3u8,1.98,0,流畅
+中国其他台,🇨🇳 中国其他台 â,http://ngcdn002.cnr.cn/live/jjzs/index.m3u8,1.661,0,流畅
+中国其他台,🇨🇳 中国其他台 Ù,http://play1-qk.nmtv.cn/live/1735546697341033.m3u8,1.376,0,流畅
+中国其他台,🇨🇳 中国其他台 Ľ,http://stream8.jlntv.cn/baishan2/playlist.m3u8,1.177,0,流畅
+中国其他台,🇨🇳 中国其他台 á,http://ngcdn001.cnr.cn/live/zgzs/index.m3u8,1.124,0,流畅
+中国其他台,🇨🇳 中国其他台 ǔ,https://piccpndali.v.myalicdn.com/audio/cctv4_2.m3u8,1.099,0,流畅
+中国其他台,🇨🇳 中国其他台 ǒ,https://piccpndali.v.myalicdn.com/audio/cctv6_2.m3u8,1.007,0,流畅
+中国其他台,🇨🇳 中国其他台 ǘ,https://piccpndali.v.myalicdn.com/audio/cctv12_2.m3u8,0.945,0,流畅
+中国其他台,🇨🇳 中国其他台 ǖ,https://piccpndali.v.myalicdn.com/audio/cctv17_2.m3u8,0.61,0,流畅
+中国其他台,🇨🇳 中国其他台 p,https://liveout.btzx.com.cn/62ds9e/d9vi5g.m3u8,0.486,0,流畅

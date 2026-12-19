@@ -1,0 +1,109 @@
+﻿频道名,原地址,新地址,速率Mbps,清晰度等级,判定
+KC2 综合频道,http://197.243.19.131:1935/kc2/kc2/chunklist.m3u8,https://5c46fa289c89f.streamlock.net/kc2/kc2/chunklist.m3u8,1.293,0,流畅
+RAM 综合频道,http://89.137.197.15:8080/testing/pl5/playlist/ram/playlist.m3u8,http://92.86.248.141:8080/ram/playlist.m3u8,10.545,0,流畅
+台视新闻 2,http://38.64.72.148:80/hls/modn/list/4013/chunklist1.m3u8,http://38.64.72.148:80/hls/modn/list/4013/chunklist0.m3u8,4.01,0,流畅
+新闻台 (SKYNEWS),https://wf.newscentral.ng:8443/hls/stream.m3u8,http://imob.dunyanews.tv/live/_definst_/dunyalive_1/chunklist_w1239250459.m3u8,1.917,0,流畅
+格鲁吉亚,https://live.palitranews.ge/hls/palitratv/index.m3u8,https://stream.sstv.ge/live/sstv/playlist.m3u8,2.742,0,流畅
+民视新闻台 2,http://38.64.72.148:80/hls/modn/list/4012/chunklist1.m3u8,http://38.64.72.148/hls/modn/list/4012/chunklist1.m3u8,2.479,0,流畅
+江夏新闻综合,http://59.175.226.142:280/gb28181/xwzh.m3u8?zhubd,http://59.175.226.142:280/gb28181/xwzh.m3u8,1.534,0,流畅
+🌍 全球新闻 akamaized i,https://cdn-euronews.akamaized.net/live/eds/euronews-hu/25075/index.m3u8,https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8,23.319,0,流畅
+🌍 全球新闻 akamaized J,https://cdn-euronews.akamaized.net/live/eds/euronews-el/25068/index.m3u8,https://nbculocallive.akamaized.net/hls/live/2037499/puertorico/stream1/master.m3u8,11.123,0,流畅
+🌍 全球新闻 amagi I,https://estrella-news-oando.amagi.tv/playlist.m3u8,https://amg01753-narrativeentert-popkids-lggb-xyy5k.amagi.tv/ts-eu-w1-n2/playlist/amg01753-narrativeentert-popkids-lggb/playlist.m3u8,14.0,0,流畅
+🌍 全球新闻 amagi J,https://blacknewschannel-xumo-us.amagi.tv/playlist.m3u8,https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg02104-imagicommcommun-whbqbreaking-ono/playlist.m3u8,7.492,0,流畅
+🌍 全球新闻 uplynk,https://content.uplynk.com/channel/4bb4901b934c4e029fd4c1abfc766c37.m3u8?ad=newsyweb,https://content.uplynk.com/channel/4bb4901b934c4e029fd4c1abfc766c37.m3u8,97.783,0,流畅
+RAM 纪实探索,http://85.186.22.140/testing/pl5/playlist/ram/playlist.m3u8,http://92.86.248.141:8080/ram/playlist.m3u8,10.545,0,流畅
+韩国电影1,https://stream.ads.ottera.tv/playlist.m3u8?network_id=595,https://stream.ads.ottera.tv/playlist.m3u8?network_id=743,133.229,0,流畅
+🎸 视听音乐 211,http://195.23.211.179:1935/kmusic/smil:kmusic.smil/playlist.m3u8,http://178.33.224.197:1935/euroindiemusic/euroindiemusic/playlist.m3u8,2.895,0,流畅
+30A TV,http://30a-tv.com/my999.m3u8,https://30a-tv.com/feeds/xodglobal/30atv.m3u8,2.484,0,流畅
+30A TV B,http://30a-tv.com/my999.m3u8?fluxustv.m3u8,https://30a-tv.com/feeds/xodglobal/30atv.m3u8,2.484,0,流畅
+[美国]OAN Plus,http://oneamericanews-roku-us.amagi.tv/playlist.m3u8,https://oan-plus-tcl.amagi.tv/playlist.m3u8,17.229,0,流畅
+[美国]QVC[960*540][960*540],https://d1flvb4iqlercm.cloudfront.net/live/live_1080p_2nd.m3u8,https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_4.m3u8,122.583,0,流畅
+[美国]RedApple21(FairfaxCountyPublicSchools)[853*480,https://cs.ebmcdn.net/eastbay-live-hs-1/fcps/mp4:fcps/playlist.m3u8,http://85.186.146.34:8080,2.674,1,流畅
+Al Horreya TV,http://media.smc-host.com:1935/alhorreya.tv/_definst_/mp4:alhorreya3/playlist.m3u8,http://media.smc-host.com:1935/alhorreya.tv/_definst_mp4:alhorreya3/playlist.m3u8,5.848,0,流畅
+Al Shallal TV,https://amg01480-alshallalfze-alshallal-ono-q0hfg.amagi.tv/playlist.m3u8,https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-fox29philadelphiawtx-vizious/playlist.m3u8,9.583,0,流畅
+Al-Hiwar B,http://mn-nl.mncdn.com/alhiwar_live/smil:alhiwar.smil/playlist.m3u8,http://mn-nl.mncdn.com/alhiwar_live/smil:alhiwar.smil/chunklist.m3u8?v=1771904733&__mn_sid=13380223219124813958,18.747,0,流畅
+Alcarria TV,http://217.182.77.27/live/alcarriatv-livestream.m3u8,http://217.182.77.27/live/alcarriatv-livestream.m3u8?fluxustv.m3u8,4.228,0,流畅
+Amazing Discoveries TV [1280*792],https://uni01rtmp.tulix.tv/amazingdtv/amazingdtv/playlist.m3u8,https://uni01rtmp.tulix.tv/amazingdtv/amazingdtv/chunklist_w133198316.m3u8,2.074,0,流畅
+Amazing Discoveries TV B,https://uni01rtmp.tulix.tv/amazingdtv/amazingdtv/chunklist_w906756729.m3u8,https://uni01rtmp.tulix.tv/amazingdtv/amazingdtv/chunklist_w133198316.m3u8,2.074,0,流畅
+Antenne Kaernten,https://60efd7a2b4d02.streamlock.net/a_kaernten/ngrp:livestream_all/playlist.m3u8,http://58bd5b7a98e04.streamlock.net/medienasa-live/ok-dessau_high/playlist.m3u8,2.645,0,流畅
+BHtv,http://cdn1.ujjina.com:1935/iptvbhtv/livebhtvtv/.m3u8,http://cdn1.ujjina.com:1935/iptvbhtv/livebhtvtv/playlist.m3u8,2.285,0,流畅
+BHtv C,http://cdn2.ujjina.com:1935/iptvbhtv/livebhtvtv/media_w554966584.m3u8,http://cdn1.ujjina.com:1935/iptvbhtv/livebhtvtv/playlist.m3u8,2.285,0,流畅
+BHtv D,http://cdn2.ujjina.com:1935/iptvbhtv/livebhtvtv/playlist.m3u8,http://cdn1.ujjina.com:1935/iptvbhtv/livebhtvtv/playlist.m3u8,2.285,0,流畅
+Buzzr B,https://buzzrota-ono.amagi.tv/playlist.m3u8,https://aenetworks-insidecrime-rakuten.amagi.tv/playlist.m3u8,181.069,0,流畅
+BX1,https://59959724487e3.streamlock.net/stream/live/playlist.m3u8,http://58bd5b7a98e04.streamlock.net/medienasa-live/mp4:ok-stendal_high/playlist.m3u8,2.702,0,流畅
+Cali TV B,http://vbox.cehis.net/live-calitv/calitv1/playlist.m3u8,http://vbox.cehis.net/live-calitv/calitv1/chunklist_w1780377540.m3u8,3.341,0,流畅
+Canal 10 Chiapas,https://5ca9af4645e15.streamlock.net/chiapas/videochiapas/chunklist.m3u8,https://5ca9af4645e15.streamlock.net/chiapas/videochiapas/playlist.m3u8,3.876,0,流畅
+Canal Alpha Jura,http://canalalphaju.vedge.infomaniak.com/livecast/canalalphaju/playlist.m3u8,https://canalalphaju.vedge.infomaniak.com/livecast/canalalphaju/playlist.m3u8,3.822,0,流畅
+CJ OnStyle Plus,https://live-ch2.cjonstyle.net/cjosplus/live2/playlist.m3u8,https://live-ch1.cjonstyle.net/cjmalllive/stream2/playlist.m3u8,8.833,0,流畅
+Corfu TV,https://itv.streams.ovh/corfuchannel/corfuchannel/chunklist_w477462551.m3u8,https://itv.streams.ovh/corfuchannel/corfuchannel/playlist.m3u8,2.254,0,流畅
+Corrientes TV,https://617c5175c970b.streamlock.net:4444/13max2/live13maxtv2026/playlist.m3u8,http://58bd5b7a98e04.streamlock.net/medienasa-live/mp4:ok-wernigerode_high/playlist.m3u8,3.089,0,流畅
+Court TV C,https://content.uplynk.com/channel/6c0bd0f94b1d4526a98676e9699a10ef.m3u8,https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-courttv-tablo/playlist.m3u8,10.156,0,流畅
+DD National HD,https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/40492a64c1db4a1385ba1a397d357d3a/index.m3u8,https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/da821c24a59d4e57960497aeaca8fb33/index.m3u8,27.045,0,流畅
+Deal or No Deal,https://amg00627-banijaygroup-dealornodeal-samsungau-si7xg.amagi.tv/playlist/amg00627-banijaygroup-dealornodeal-samsungau/playlist.m3u8,https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-ionplus-tablo/playlist.m3u8,8.626,0,流畅
+Erz-TV Stollberg,https://5acade5fc0c29.streamlock.net/kabeljournal/live2020.stream/playlist.m3u8,http://58bd5b7a98e04.streamlock.net/medienasa-live/ok-wernigerode_high/playlist.m3u8,3.958,0,流畅
+Grit Xtra,https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-gritxtra-tablo/playlist.m3u8,https://amg18481-amg18481c1-amgplt0352.playout.now3.amagi.tv/playlist/amg18481-amg18481c1-amgplt0352/playlist.m3u8,72.601,0,流畅
+Himlen TV7 (SE),http://vod.tv7.fi:1935/tv7-se/tv7-se.stream_720p/playlist.m3u8,http://vod.tv7.fi:1935/tv7-se/_definst_/smil:tv7-se.smil/playlist.m3u8,7.08,0,流畅
+Holvoet TV,http://unlimited6-cl.dps.live/holvoettv/holvoettv.smil/holvoettv/livestream1/chunks.m3u8,http://unlimited6-cl.dps.live/holvoettv/holvoettv.smil/holvoettv/livestream1/chunks.m3u8?,2.537,0,流畅
+Holvoet TV C,http://unlimited6-cl.dps.live/holvoettv/holvoettv.smil/holvoettv/livestream3/chunks.m3u8,http://unlimited6-cl.dps.live/holvoettv/holvoettv.smil/holvoettv/livestream1/chunks.m3u8?,2.537,0,流畅
+HSE24 Trend,https://hse24trend.akamaized.net/hls/live/2006597/hse24trend/playlist.m3u8,https://vg-zeefta.akamaized.net/ptnr-yupptv/title-zeerajashthannews/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/8e864b9a-1681-41a0-99a6-387490bc5b24/main.m3u8,8.744,0,流畅
+Ideas en 5 minutos,https://soul-5mincraftspa-rakuten.amagi.tv/playlist.m3u8,https://bonappetit-samsung.amagi.tv/playlist.m3u8,26.002,0,流畅
+INWILD,https://amg00861-terninternation-inwild-samsunguk-w5wic.amagi.tv/playlist/amg00861-terninternation-inwild-samsunguk/playlist.m3u8,https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-courttv-tablo/playlist.m3u8,10.156,0,流畅
+IRINN,http://185.9.2.18/chid_926/index.m3u8,http://185.9.2.18/chid_327/index.m3u8,13.403,0,流畅
+Judge Nosey,https://amg00514-noseybaxterllc-realnosey-cineverse-tqbpv.amagi.tv/playlist/amg00514-noseybaxterllc-realnosey-cineverse/playlist.m3u8,https://estrellatv-oando.amagi.tv/playlist.m3u8,11.976,0,流畅
+K-TV,http://d1pz8zear993v8.cloudfront.net/hlsme/kathtv.m3u8,http://rtmp1.40e.hu:8000/live/ktv.m3u8,5.776,0,流畅
+Kapaz TV,http://85.132.78.122:8050/hls/stream/index.m3u8,http://175.155.106.72:89/live1/live1.m3u8?zsicd,1.894,0,流畅
+KroneHit TV,http://bitcdn-kronehit.bitmovin.com/v2/hls/chunklist_b1628000.m3u8,http://bitcdn-kronehit.bitmovin.com/v2/hls/chunklist_b3128000.m3u8,3.073,0,流畅
+Love the Planet,https://amg01821-lovetvchannels-lovetheplanetuksamsung-samsunguk-apopw.amagi.tv/playlist/amg01821-lovetvchannels-lovetheplanetuksamsung-samsunguk/playlist.m3u8,https://amg01415-waterbearnetwor-waterbear-samsunguk-1h0y8.amagi.tv/playlist/amg01415-waterbearnetwor-waterbear-samsunguk/playlist.m3u8,13.108,0,流畅
+MBC America,https://cdn-us-east-prod-ingest-infra-dacast-com.akamaized.net/624ff8f9-db18-da92-4d42-896fa2ff3eb3/source/index.m3u8,https://yuppmedtaorire.akamaized.net/v1/master/a0d007312bfd99c47f76b77ae26b1ccdaae76cb1/mazhavilmanorama_nim_https/050522/mazhavilmanorama/playlist.m3u8,13.142,0,流畅
+Midpen Media Center Arts Issues and Lifestyles Channel 30,https://5c2974786200d.streamlock.net/live-chan30/ngrp:ch30_all/playlist.m3u8,https://60417ddeaf0d9.streamlock.net/montemorelos/videomontemorelos/playlist.m3u8,3.506,0,流畅
+Midpen Media Center Diversity and Culture Channel 75,https://5c2974786200d.streamlock.net/live-chan75/ngrp:ch75_all/playlist.m3u8,https://5ff3d9babae13.streamlock.net/wympnqeqts/wympnqeqts/playlist.m3u8,1.005,0,流畅
+MTV3,https://live-fi.tvkaista.net/mtv3/live.m3u8,http://content.uplynk.com/channel/328d1434fb51476cb6567c74d5b2cc70.m3u8,19.726,0,流畅
+Multimedios Costa Rica,http://mdstrm.com/live-stream-playlist/5a7b1e63a8da282c34d65445.m3u8?ref=http://www.multimedios.com,http://mdstrm.com:80/live-stream-playlist/5a7b1e63a8da282c34d65445.m3u8,4.667,0,流畅
+Nachrichten 360,https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg01821-lovetvfast-nachrichten360-samsungde/playlist.m3u8,https://amg02873-kravemedia-mtrspt1-samsungau-2anp4.amagi.tv/playlist/amg02873-kravemedia-mtrspt1-samsungau/playlist.m3u8,11.761,0,流畅
+Omroep Zeeland,https://d3isaxd2t6q8zm.cloudfront.net/live/omroepzeeland/tv/index.m3u8,https://d3isaxd2t6q8zm.cloudfront.net/live/omroepzeeland/tv/index.m3u8?fluxustv.m3u8,9.237,0,流畅
+Realitatea Star (576i),https://stream.realitatea.net/realitatea/star_md/ts:playlist.m3u8,https://stream.realitatea.net/realitatea/sportiva_md/ts:playlist.m3u8,1.735,1,流畅
+RTV Rijnmond,https://dcur8bjarl5c2.cloudfront.net/live/rijnmond/tv/index.m3u8,https://d1rc86nwwc9fag.cloudfront.net/vglive-sk-472500/abpnews/master.m3u8,5.615,0,流畅
+RUTC TV,http://d26sxnc75smwvh.cloudfront.net/livehttporigin/rutclive_720p2.stream/playlist.m3u8,https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index.m3u8,168.835,0,流畅
+Salto 1,https://d11lnfpmek70tc.cloudfront.net/nlpo/clr-nlpo/2103d417/index.m3u8,https://d11lnfpmek70tc.cloudfront.net/nlpo/clr-nlpo/bad78523/index.m3u8,7.266,0,流畅
+Salto MaLive,https://live.salto.nl/hls/malive_high.m3u8,https://d11lnfpmek70tc.cloudfront.net/nlpo/clr-nlpo/bad78523/index.m3u8,7.266,0,流畅
+STAR Kentrikis Elladas,https://telmaco-cdn.akamaized.net/starcgr/default/index.m3u8,https://pb-jc9emctsujawo.akamaized.net/playlist.m3u8,10.115,0,流畅
+Syri,https://stream.syritv.al/live/syritv/playlist.m3u8,http://live.syri.tv:6969/live/syriblue/hd/23.ts,9.063,0,流畅
+Teleromagna B,http://livetr.teleromagna.it/teleromagna/live/playlist.m3u8,http://livetr.teleromagna.it/mia/live/playlist.m3u8,5.415,0,流畅
+The LEGO Channel,https://dltiqboxjw21d.cloudfront.net/index.m3u8,https://d1cj21il6keqa2.cloudfront.net/playlist.m3u8,97.757,0,流畅
+Toronto 360 TV,http://toronto3.live247stream.com/toronto360/tv/playlist.m3u8,http://cdn3.toronto360.tv:8081/toronto360/hd/playlist.m3u8,6.55,0,流畅
+TV7 Colmar B,http://tv7.hdr-tv.com:1935/live/tv7/livestream/playlist.m3u8,http://tv7.hdr-tv.com/live/tv7/livestream/playlist.m3u8,3.13,0,流畅
+TVS,https://imagenuniversaltv.net:3741/live/tvslive.m3u8,https://vcp10.myplaytv.com/tvs/tvs/playlist.m3u8,2.006,0,流畅
+Unsolved Mysteries,https://d31z96rdrmwfsp.cloudfront.net/master.m3u8,https://dv8lsrd8fecw9.cloudfront.net/master.m3u8,215.705,0,流畅
+WFXT-DT2,https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-ionmystery-tablo/playlist.m3u8,https://mst3k-localnow.amagi.tv/playlist.m3u8,16.925,0,流畅
+Wipeout Xtra,https://amg00627-banijaygroup-wipeoutxtraau-samsungau-ashbl.amagi.tv/playlist/amg00627-banijaygroup-wipeoutxtraau-samsungau/playlist.m3u8,https://worldofloveisland-rakuten.amagi.tv/playlist.m3u8,36.298,0,流畅
+Wonder,https://lds-wonder-rakuten.amagi.tv/playlist.m3u8,https://amg00477-samsungelectron-worldpokertour-samsunguk-81igb.amagi.tv/playlist/amg00477-samsungelectron-worldpokertour-samsunguk/playlist.m3u8,28.915,0,流畅
+XITE Hits UK,https://amg01243-xitenetworksint-hitsuk-samsunguk-mvovq.amagi.tv/playlist/amg01243-xitenetworksint-hitsuk-samsunguk/playlist.m3u8,https://amg00841-aenetworksukane-worldwartv-samsunguk-fiod1.amagi.tv/playlist/amg00841-aenetworksukane-worldwartv-samsunguk/playlist.m3u8,45.489,0,流畅
+Xplore,https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00111-hearstmediaprod-xploreintlnl-samsungnl/playlist.m3u8,https://bein-xtra-bein.amagi.tv/playlist.m3u8,266.409,0,流畅
+YLE TV Teema & Fem,https://yletvworld.akamaized.net/hls/live/622547/yletvteemafemw/index.m3u8,https://stream6-rai-it.akamaized.net/live/uninettuno/playlist.m3u8,14.106,0,流畅
+Zougla TV,https://zouglacam-mdc-secure.akamaized.net/zouglalive/backup/playlist.m3u8,https://skynewsau-live.akamaized.net/hls/live/2002691/skynewsau-extra3/master.m3u8,7.692,0,流畅
+Óčko,http://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist.m3u8,http://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_hq.m3u8,4.342,0,流畅
+万荣综合,http://60.222.246.220:19433/hls1.m3u8,http://175.155.106.72:89/live1/live1.m3u8?zsicd,1.894,0,流畅
+三台电视一套,http://125.65.94.91:12351/live,http://175.155.106.72:89/live1/live1.m3u8?zsicd,1.894,0,流畅
+奎屯汉语,http://218.84.12.186:8001/hls/main/playlist.m3u8?zxinjd,"http://218.84.127.245:1026/hls/main1/playlist.m3u8?zxinjd,",1.653,0,流畅
+格鲁吉亚 I,https://tv.cdn.xsg.ge/gpb-1tv/tracks-v2a1/mono.m3u8,http://tv.cdn.xsg.ge/gpb-1tv/tracks-v1a1/index.m3u8,5.707,0,流畅
+欧美 cablecast _,https://reflect-stream-bronxnet.cablecast.tv/live-8/live/stream-4/live.m3u8,https://reflect-communitytv.cablecast.tv/live-3/live/stream-1/live.m3u8,8.379,0,流畅
+欧美 cablecast E,https://reflect-stlucie-ps-fl.cablecast.tv/live-1/live/stream-1/wifi-1896k-720p.m3u8,https://reflect-montgomerycommunitymedia.cablecast.tv/live-8/live/stream-3/live.m3u8,8.77,0,流畅
+江夏,http://59.175.226.142:280/gb28181/xwzh.m3u8?zhubdhttp://hbqjdb.chinashadt.com:2035/live/3.stream/playlist.m3u8,http://59.175.226.142:280/gb28181/xwzh.m3u8,1.534,0,流畅
+沐川综合,http://file.ysxtv.cn/cms/videos/nmip-media/channellive/channel4/playlist.m3u8?zsicd,http://175.155.106.72:89/live1/live1.m3u8?zsicd,1.894,0,流畅
+济南历下融媒1,https://jsylivealone302.iqilu.com:443/lixia/lixia_tv01/index.m3u8,https://jsylivealone302.iqilu.com:443/lixia/lixia_tv03/index.m3u8,17.346,0,流畅
+璧山综合,http://222.179.42.129:8181/hls1.m3u8,http://175.155.106.72:89/live1/live1.m3u8?zsicd,1.894,0,流畅
+直播频道 德国 OK Stendal 2,http://58bd5b7a98e04.streamlock.net/medienasa-live/ok-stendal_high/playlist.m3u8,http://58bd5b7a98e04.streamlock.net/medienasa-live/mp4:ok-stendal_high/playlist.m3u8,2.702,0,流畅
+直播频道 袠蟹屑邪懈谢 孝袙 2,http://cdn10.live-tv.od.ua:8081/izod/izod-abr/playlist.m3u8,http://cdn10.live-tv.od.ua:8081/izod/izod/playlist.m3u8,2.193,0,流畅
+直播频道 袧邪写械卸写邪,http://live-tvhope.cdnvideo.ru/tvhope-pull/tvhope_1/playlist.m3u8,https://tvhope.cdnvideo.ru/tvhope-pull/tvhope_1/playlist.m3u8,11.229,0,流畅
+美国 KidsFlix,https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=50,https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=50&amp;live=1&amp;app_bundle=com.plexapp.desktop,66.86,0,流畅
+荥经综合,https://file.ysxtv.cn/nmip-media/channellive/channel101492/playlist.m3u8,http://175.155.106.72:89/live1/live1.m3u8?zsicd,1.894,0,流畅
+铜梁综合,http://183.64.174.171:40123/ch1.m3u8?zzhongqd,http://175.155.106.72:89/live1/live1.m3u8?zsicd,1.894,0,流畅
+马其顿 Sky Folk TV,http://skyfolk.mk/live.m3u8,http://85.186.146.34:8080,2.674,0,流畅
+🇨🇳 中国其他台 QTV-1,http://video10.qtv.com.cn/drm/qtv1at/manifest.m3u8,http://video10.qtv.com.cn/drm/qtv2at/manifest.m3u8,6.166,0,流畅
+🇨🇳 中国其他台 ǎ,http://video10.qtv.com.cn/drm/qtv3at/manifest.m3u8,http://video10.qtv.com.cn/drm/qtv4at/manifest.m3u8,4.478,0,流畅
+🇺🇸 欧美主流 NST,https://vod.tuva.ru/nst/index.m3u8,https://espbrics.mediacdn.ru/cdn/brics/spanish/playlist.m3u8,7.606,0,流畅
+CNA-亚洲新闻台,https://live1.mediadesk.al/cnatvlive.m3u8,https://live1.mediadesk.al/oranews.m3u8,3.999,0,流畅
+Euronews-欧洲新闻台,https://cdn-euronews.akamaized.net/live/eds/euronews-pl/26382/index.m3u8,https://vglivessai.akamaized.net/us/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/b6d9e864-ec16-410a-804d-ccf8f720bfaa/index.m3u8,24.261,2,流畅
+Sky News Extra 1-天空新闻,https://skynewsau-live.akamaized.net/hls/live/2002689/skynewsau-extra1/master.m3u8,https://skynewsau-live.akamaized.net/hls/live/2002690/skynewsau-extra2/master.m3u8,12.417,0,流畅
+30A Music-30A音乐频道,http://30a-tv.com/music.m3u8?fluxustv.m3u8,https://30a-tv.com/music.m3u8,2.483,0,流畅
+History Hit-历史频道,https://lds-timeline-rakuten.amagi.tv/playlist.m3u8,https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg02104-imagicommcommun-whbqbreaking-ono/playlist.m3u8,7.492,0,流畅
